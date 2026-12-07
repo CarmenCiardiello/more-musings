@@ -3,6 +3,7 @@ project:
   pre-render: clean_webr.ts
   resources:
     - _headers
+    - goalie_pull_model.json
 
 execute:
   freeze: auto
@@ -25,6 +26,8 @@ website:
         href: skater_ev_rapm_tables.qmd
       - text: Batted Ball Trajectory Tool
         href: batted_ball_trajectory.qmd
+      - text: Goalie Pull Tool
+        href: pulling_the_goalie.qmd
 format:
   html:
     theme: minty

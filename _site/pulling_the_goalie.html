@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Goalie Pull Tool – Sporting Musings</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-0c993683fdd6a26c1aa2f976085b22ef.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script type="module" src="site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Sporting Musings</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./skater_ev_rapm_tables.html"> 
+<span class="menu-text">Skater EV RAPM Data</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./batted_ball_trajectory.html"> 
+<span class="menu-text">Batted Ball Trajectory Tool</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./pulling_the_goalie.html" aria-current="page"> 
+<span class="menu-text">Goalie Pull Tool</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/CarmenCiardiello"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://twitter.com/cdciardiello"> <i class="bi bi-twitter" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/carmen-ciardiello-01522913a/"> <i class="bi bi-linkedin" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://sabermetricmusings.blogspot.com/"> <i class="bi bi-archive" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content column-page" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Goalie Pull Tool</h1>
+</div>
+
+
+
+<div class="quarto-title-meta column-page">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="overview" class="level1">
+<h1>Overview</h1>
+<p>Pulling the goalie is one of the more fun questions in hockey analysis because it is about as close to a pure math problem as the sport gets. When a team is trailing late, a one-goal loss and a two-goal loss count exactly the same in the standings. A tie, on the other hand, gets you a point and a shot at another one in overtime. So a trailing team should be willing to give up a ton of goals against in exchange for a small bump in its own scoring rate, and the only real question is when that trade starts to pay off. The analytics community has been banging this drum for years (the <a href="https://hockey-graphs.com/2020/05/18/the-state-of-goalie-pulling-in-the-nhl/">Hockey-Graphs piece from Meghan Hall</a> is a nice look at where things stood a few seasons back) and coaches have slowly crept their pull times earlier. I wanted a tool where you could plug in a team and a game situation and see the answer for yourself.</p>
+<p>Everything here is built off of NHL play-by-play data from the last three regular seasons. The tool is right below and an explainer on how it works follows it. If you just want the short version, a league average team down one should pull the goalie with about 3:45 left in the third and a team down two should pull with about 8:52 left.</p>
+</section>
+<section id="the-tool" class="level1">
+<h1>The Tool</h1>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="18" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 17;"><span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>viewof gf <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="fl">1.5</span><span class="op">,</span> <span class="fl">4.0</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="op">+</span>baseRate<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="fl">0.01</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Team 5v5 goals for per 60"</span>})</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>viewof ga <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="fl">1.5</span><span class="op">,</span> <span class="fl">4.0</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="op">+</span>baseRate<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="fl">0.01</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Team 5v5 goals against per 60"</span>})</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>viewof strength <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>(</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  <span class="kw">new</span> <span class="bu">Map</span>([</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"5v5"</span><span class="op">,</span> <span class="st">"ev"</span>]<span class="op">,</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"On the power play (5v4)"</span><span class="op">,</span> <span class="st">"pp"</span>]<span class="op">,</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"Shorthanded (4v5)"</span><span class="op">,</span> <span class="st">"pk"</span>]<span class="op">,</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"4v4"</span><span class="op">,</span> <span class="st">"44"</span>]</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>  ])<span class="op">,</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">value</span><span class="op">:</span> <span class="st">"ev"</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Trailing team's strength state"</span>}</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>viewof penLeft <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">5</span><span class="op">,</span> <span class="dv">120</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="dv">120</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="dv">5</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Penalty time left (sec)"</span>})</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>viewof display <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>(</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>  <span class="kw">new</span> <span class="bu">Map</span>([</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"Win % gained by pulling now vs. waiting a minute"</span><span class="op">,</span> <span class="st">"delta"</span>]<span class="op">,</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"Win % if the goalie is pulled now"</span><span class="op">,</span> <span class="st">"pull"</span>]<span class="op">,</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"Win % if the team waits a minute"</span><span class="op">,</span> <span class="st">"stay"</span>]</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>  ])<span class="op">,</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">value</span><span class="op">:</span> <span class="st">"delta"</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Show"</span>}</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-5" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="40" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 39;"><span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>penNote <span class="op">=</span> strength <span class="op">===</span> <span class="st">"ev"</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>  <span class="op">?</span> <span class="fu">md</span><span class="vs">`*Penalty time left only applies to the special teams states.*`</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>  <span class="op">:</span> <span class="fu">md</span><span class="vs">`*The cards assume the penalty is in effect at that moment. In the table, the penalty starts with </span><span class="sc">${</span><span class="fu">fmtClock</span>(penLeft)<span class="sc">}</span><span class="vs"> left on it at each row's time and then the game returns to 5v5.*`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb3" data-startfrom="46" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 45;"><span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>summary <span class="op">=</span> {</span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> cards <span class="op">=</span> model<span class="op">.</span><span class="at">deficits</span><span class="op">.</span><span class="fu">map</span>((k<span class="op">,</span> j) <span class="kw">=&gt;</span> {</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> t <span class="op">=</span> model<span class="op">.</span><span class="at">pullAt</span>[j]<span class="op">;</span></span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> text <span class="op">=</span> t <span class="op">===</span> <span class="kw">null</span> <span class="op">?</span> <span class="st">"never within regulation"</span></span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>      <span class="op">:</span> t <span class="op">&gt;=</span> <span class="dv">1200</span> <span class="op">?</span> <span class="st">"at any point in the third"</span></span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>      <span class="op">:</span> <span class="vs">`with </span><span class="sc">${</span><span class="fu">fmtClock</span>(t)<span class="sc">}</span><span class="vs"> or less left`</span><span class="op">;</span></span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="fu">el</span>(<span class="st">"div"</span><span class="op">,</span> {<span class="dt">class</span><span class="op">:</span> <span class="st">"pull-card"</span>}<span class="op">,</span></span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>      <span class="fu">el</span>(<span class="st">"div"</span><span class="op">,</span> {<span class="dt">class</span><span class="op">:</span> <span class="st">"pull-card-head"</span>}<span class="op">,</span> <span class="vs">`Down </span><span class="sc">${</span>k<span class="sc">}</span><span class="vs">`</span>)<span class="op">,</span></span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>      <span class="fu">el</span>(<span class="st">"div"</span><span class="op">,</span> {}<span class="op">,</span> <span class="vs">`Pull </span><span class="sc">${</span>text<span class="sc">}</span><span class="vs">`</span>))<span class="op">;</span></span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">el</span>(<span class="st">"div"</span><span class="op">,</span> {<span class="dt">class</span><span class="op">:</span> <span class="st">"pull-cards"</span>}<span class="op">,</span> cards)<span class="op">;</span></span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb4" data-startfrom="61" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 60;"><span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a>table <span class="op">=</span> {</span>
+<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> pct <span class="op">=</span> (x) <span class="kw">=&gt;</span> (<span class="dv">100</span> <span class="op">*</span> x)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>) <span class="op">+</span> <span class="st">"%"</span><span class="op">;</span></span>
+<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> pp <span class="op">=</span> (x) <span class="kw">=&gt;</span> (x <span class="op">&gt;=</span> <span class="dv">0</span> <span class="op">?</span> <span class="st">"+"</span> <span class="op">:</span> <span class="st">"−"</span>) <span class="op">+</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">abs</span>(<span class="dv">100</span> <span class="op">*</span> x)<span class="op">.</span><span class="fu">toFixed</span>(<span class="bu">Math</span><span class="op">.</span><span class="fu">abs</span>(x) <span class="op">&lt;</span> <span class="fl">0.001</span> <span class="op">?</span> <span class="dv">2</span> <span class="op">:</span> <span class="dv">1</span>)<span class="op">;</span></span>
+<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> cap <span class="op">=</span> <span class="fl">0.04</span><span class="op">;</span></span>
+<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> head <span class="op">=</span> <span class="fu">el</span>(<span class="st">"tr"</span><span class="op">,</span> {}<span class="op">,</span> <span class="fu">el</span>(<span class="st">"th"</span><span class="op">,</span> {}<span class="op">,</span> <span class="st">"Time left"</span>)<span class="op">,</span> model<span class="op">.</span><span class="at">deficits</span><span class="op">.</span><span class="fu">map</span>((k) <span class="kw">=&gt;</span> <span class="fu">el</span>(<span class="st">"th"</span><span class="op">,</span> {}<span class="op">,</span> <span class="vs">`Down </span><span class="sc">${</span>k<span class="sc">}</span><span class="vs">`</span>)))<span class="op">;</span></span>
+<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> body <span class="op">=</span> model<span class="op">.</span><span class="at">rows</span><span class="op">.</span><span class="fu">map</span>((r) <span class="kw">=&gt;</span> <span class="fu">el</span>(<span class="st">"tr"</span><span class="op">,</span> {}<span class="op">,</span></span>
+<span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a>    <span class="fu">el</span>(<span class="st">"th"</span><span class="op">,</span> {<span class="dt">scope</span><span class="op">:</span> <span class="st">"row"</span>}<span class="op">,</span> <span class="fu">fmtClock</span>(r<span class="op">.</span><span class="at">t0</span>))<span class="op">,</span></span>
+<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a>    r<span class="op">.</span><span class="at">cells</span><span class="op">.</span><span class="fu">map</span>((c) <span class="kw">=&gt;</span> {</span>
+<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a>      <span class="kw">const</span> a <span class="op">=</span> (<span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(<span class="dv">1</span><span class="op">,</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">abs</span>(c<span class="op">.</span><span class="at">delta</span>) <span class="op">/</span> cap) <span class="op">*</span> <span class="fl">0.75</span> <span class="op">+</span> <span class="fl">0.08</span>)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">3</span>)<span class="op">;</span></span>
+<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a>      <span class="kw">const</span> bg <span class="op">=</span> c<span class="op">.</span><span class="at">delta</span> <span class="op">&gt;</span> <span class="dv">0</span> <span class="op">?</span> <span class="vs">`rgba(120, 194, 173, </span><span class="sc">${</span>a<span class="sc">}</span><span class="vs">)`</span> <span class="op">:</span> <span class="vs">`rgba(243, 150, 154, </span><span class="sc">${</span>a<span class="sc">}</span><span class="vs">)`</span><span class="op">;</span></span>
+<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a>      <span class="kw">const</span> val <span class="op">=</span> display <span class="op">===</span> <span class="st">"delta"</span> <span class="op">?</span> <span class="fu">pp</span>(c<span class="op">.</span><span class="at">delta</span>) <span class="op">:</span> display <span class="op">===</span> <span class="st">"pull"</span> <span class="op">?</span> <span class="fu">pct</span>(c<span class="op">.</span><span class="at">pull</span>) <span class="op">:</span> <span class="fu">pct</span>(c<span class="op">.</span><span class="at">stay</span>)<span class="op">;</span></span>
+<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a>      <span class="cf">return</span> <span class="fu">el</span>(<span class="st">"td"</span><span class="op">,</span> {<span class="dt">style</span><span class="op">:</span> <span class="vs">`background:</span><span class="sc">${</span>bg<span class="sc">}</span><span class="vs">`</span><span class="op">,</span> <span class="dt">title</span><span class="op">:</span> <span class="vs">`Pull now: </span><span class="sc">${</span><span class="fu">pct</span>(c<span class="op">.</span><span class="at">pull</span>)<span class="sc">}</span><span class="vs"> | Wait </span><span class="sc">${</span>r<span class="op">.</span><span class="at">t0</span> <span class="op">&gt;=</span> <span class="dv">60</span> <span class="op">?</span> <span class="st">"a minute"</span> <span class="op">:</span> r<span class="op">.</span><span class="at">t0</span> <span class="op">+</span> <span class="st">" sec"</span><span class="sc">}</span><span class="vs">: </span><span class="sc">${</span><span class="fu">pct</span>(c<span class="op">.</span><span class="at">stay</span>)<span class="sc">}</span><span class="vs">`</span>}<span class="op">,</span></span>
+<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a>        val<span class="op">,</span> c<span class="op">.</span><span class="at">delta</span> <span class="op">&gt;</span> <span class="dv">0</span> <span class="op">?</span> <span class="fu">el</span>(<span class="st">"span"</span><span class="op">,</span> {<span class="dt">class</span><span class="op">:</span> <span class="st">"pull-tag"</span>}<span class="op">,</span> <span class="st">"pull"</span>) <span class="op">:</span> <span class="kw">null</span>)<span class="op">;</span></span>
+<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a>    })))<span class="op">;</span></span>
+<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> unit <span class="op">=</span> display <span class="op">===</span> <span class="st">"delta"</span></span>
+<span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a>    <span class="op">?</span> <span class="st">"Change in win probability (percentage points) from pulling now instead of waiting a minute."</span></span>
+<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a>    <span class="op">:</span> <span class="st">"Win probability."</span><span class="op">;</span></span>
+<span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">el</span>(<span class="st">"div"</span><span class="op">,</span> {<span class="dt">class</span><span class="op">:</span> <span class="st">"pull-table-wrap"</span>}<span class="op">,</span></span>
+<span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a>    <span class="fu">el</span>(<span class="st">"table"</span><span class="op">,</span> {<span class="dt">class</span><span class="op">:</span> <span class="st">"table table-sm pull-table"</span>}<span class="op">,</span> <span class="fu">el</span>(<span class="st">"thead"</span><span class="op">,</span> {}<span class="op">,</span> head)<span class="op">,</span> <span class="fu">el</span>(<span class="st">"tbody"</span><span class="op">,</span> {}<span class="op">,</span> body))<span class="op">,</span></span>
+<span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1"></a>    <span class="fu">el</span>(<span class="st">"div"</span><span class="op">,</span> {<span class="dt">class</span><span class="op">:</span> <span class="st">"pull-legend"</span>}<span class="op">,</span></span>
+<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a>      <span class="vs">`</span><span class="sc">${</span>unit<span class="sc">}</span><span class="vs"> Green: pulling now is better. Red: wait. Hover over a cell to see both win probabilities. Overtime win chance for this team: </span><span class="sc">${</span><span class="fu">pct</span>(model<span class="op">.</span><span class="at">pOT</span>)<span class="sc">}</span><span class="vs">.`</span>))<span class="op">;</span></span>
+<span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Scoring rates (measured from play-by-play)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>All rates are goals per 60 minutes for trailing teams in the third period over the 2023-24 through 2025-26 regular seasons. Goals for are the trailing team’s goals and goals against are the opponent’s goals. The team sliders scale every goals for rate by the team’s 5v5 goals for divided by the league average, and every goals against rate the same way. The sample column shows how much data sits behind each row. Edit any number to see how the recommendations move.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb5" data-startfrom="91" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 90;"><span id="cb5-91"><a href="#cb5-91" aria-hidden="true" tabindex="-1"></a>viewof rates <span class="op">=</span> <span class="fu">rateEditor</span>(defaultRates)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-5" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="how-it-works" class="level1">
+<h1>How It Works</h1>
+<section id="the-basic-idea" class="level2">
+<h2 class="anchored" data-anchor-id="the-basic-idea">The Basic Idea</h2>
+<p>For the uninitiated, here is the setup. Over the last three seasons a league average team scored about 2.5 goals per 60 minutes at 5v5. Pull the goalie and the trailing team gets an extra attacker, which bumps its scoring rate up to about 7.7 goals per 60. The catch is the empty net. The opponent only has to get the puck down the ice and into a net nobody is guarding, and over those same three seasons teams with their goalie pulled at 6v5 gave up almost 25 goals per 60. In terms of goal differential that is a terrible deal. But goal differential is not what matters at the end of a game. If you are down one with a minute left and you give up an empty netter, you lose. If you keep the goalie in and nobody scores, you also lose. Allowing a goal costs you next to nothing when you were going to lose anyway, while scoring one changes the whole game.</p>
+<p>Early in the period that logic does not hold up as well. A one-goal deficit with twelve minutes left is very much salvageable, while a two-goal deficit is a much taller order, so giving up an empty netter really hurts. As the clock runs down there is less and less time to come back from either deficit, and the cost of that extra goal against shrinks. At some point the math tips over and the bump in scoring is worth more than the goals you give up. That tipping point is what the tool is looking for.</p>
+</section>
+<section id="the-data" class="level2">
+<h2 class="anchored" data-anchor-id="the-data">The Data</h2>
+<p>I pulled play-by-play for every regular season game from 2023-24 through 2025-26 from the NHL’s public API, which comes out to 3,936 games. Every event in the feed comes with a situation code that says how many skaters each team has on the ice and whether each goalie is in the net. That last bit is the important one for this exercise because it lets us measure empty net time directly rather than trying to infer it. I broke each game into segments between consecutive events and tagged each segment with the score and the strength state.</p>
+<p>One wrinkle is delayed penalties. When a penalty is coming, the team that drew it pulls its goalie for an extra attacker, but the penalized team cannot score because play stops the moment it gains control of the puck. Counting that time as a regular goalie pull would make the empty net look safer than it really is, so I dropped everything between a delayed penalty and the next whistle (about 66 minutes over the three seasons).</p>
+<p>From there I measured how often trailing teams in the third period scored and allowed goals in each situation. Here are the main ones.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 35%">
+<col style="width: 11%">
+<col style="width: 23%">
+<col style="width: 28%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Trailing team’s situation</th>
+<th style="text-align: right;">Minutes</th>
+<th style="text-align: right;">Goals for per 60</th>
+<th style="text-align: right;">Goals against per 60</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">5v5, goalie in</td>
+<td style="text-align: right;">48,591</td>
+<td style="text-align: right;">2.41</td>
+<td style="text-align: right;">2.32</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6v5, goalie pulled</td>
+<td style="text-align: right;">3,198</td>
+<td style="text-align: right;">7.75</td>
+<td style="text-align: right;">24.82</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5v4 power play, goalie in</td>
+<td style="text-align: right;">5,134</td>
+<td style="text-align: right;">6.54</td>
+<td style="text-align: right;">0.85</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6v4, goalie pulled</td>
+<td style="text-align: right;">384</td>
+<td style="text-align: right;">12.65</td>
+<td style="text-align: right;">12.18</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">4v5 shorthanded, goalie in</td>
+<td style="text-align: right;">4,283</td>
+<td style="text-align: right;">0.95</td>
+<td style="text-align: right;">6.05</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4v4, goalie in</td>
+<td style="text-align: right;">982</td>
+<td style="text-align: right;">2.02</td>
+<td style="text-align: right;">2.57</td>
+</tr>
+</tbody>
+</table>
+<p>The 6v5 numbers are worth dwelling on for a second. Meghan Hall found that teams scored just shy of 6.5 goals per 60 at 6v5 from 2013-14 through 2019-20, and that figure has climbed to about 7.7 over the last three seasons. The empty net rate is the bigger story though. Teams gave up nearly 25 goals per 60 with the goalie pulled at 6v5, which was a lot higher than I expected when I first started poking at this. The 6v4 numbers line up nicely with what Hall found (nearly 12 for and just under 11 against per 60 in her data, compared to 12.7 and 12.2 in mine).</p>
+</section>
+<section id="the-win-probability-model" class="level2">
+<h2 class="anchored" data-anchor-id="the-win-probability-model">The Win Probability Model</h2>
+<p>The second piece is a win probability model. I took every third-period segment from those games and looked at it from the point of view of both teams, which gave me a bit more than 600,000 segments to work with. Then I fit a logistic regression on whether that team went on to win the game (overtime and shootouts included). Score differential and time remaining enter the model together as one smooth surface (a tensor product spline, for those who care about such things), which lets neighboring scores borrow strength from each other. That matters for the bigger deficits where there is not a ton of data. Strength state gets its own terms that are allowed to differ depending on whether the team is trailing or leading, and the model accounts for home ice as well. Team quality comes in through each team’s 5v5 goals for and against per 60 for that season, measured relative to the opponent. Each segment is weighted by how long it lasted so that a minute of game time counts the same whether it was packed with events or not.</p>
+<p>The model holds up well. When it gives a team somewhere between a 5% and 10% chance of winning, those teams won 7.3% of the time against a predicted 7.3%. The biggest miss is in tied games, where the model gives the home team a bit more of an edge than it actually had (road teams in those spots won about 48% of the time against a predicted 45%). The tool averages over home and road, so that mostly washes out. For a league average team down one, the model gives a 25.8% chance to win with the full period left and a 4.5% chance with one minute left. As a sanity check, Hall found that teams down one that pulled their goalie came back to tie or win around 15% of the time. The model gives a league average team down one a 6.8% chance to win with two minutes left, and since overtime is basically a coin flip that works out to roughly a 14% chance of forcing overtime. Close enough for me.</p>
+</section>
+<section id="deciding-when-to-pull" class="level2">
+<h2 class="anchored" data-anchor-id="deciding-when-to-pull">Deciding When to Pull</h2>
+<p>These win probabilities reflect what NHL teams actually do. A team down one with four minutes left in the data usually still had its goalie in at that point and pulled it at some point later on, so the model’s number for that situation already has a typical pull baked into it. That is exactly what we want as a baseline. The question the tool asks is whether a team would be better off breaking from that typical behavior and pulling right now.</p>
+<p>The cards above the table answer that question second by second. Pulling the goalie for one more second raises the chance of scoring a goal (by the gap between the 6v5 and 5v5 scoring rates) and raises the chance of allowing one by a lot more. Each of those is worth whatever the win probability model says a goal for or a goal against does to the team’s chances. When the first is bigger than the second, you should pull. Working back from the end of the period, the cards report the last point where that holds.</p>
+<p>The table works in one-minute chunks. Each cell compares pulling now and leaving the net empty for the next minute (as long as the team is still trailing) against keeping the goalie in for that minute. Goals during that minute come from the measured scoring rates, and the team’s chances once the minute is up come from the win probability model. The number in the cell is the difference between the two in percentage points of win probability.</p>
+</section>
+<section id="reading-the-table" class="level2">
+<h2 class="anchored" data-anchor-id="reading-the-table">Reading the Table</h2>
+<p>Green means pull and red means wait. A +1.7 means pulling now is worth 1.7 percentage points of win probability compared to waiting a minute. You can hover over any cell to see the win probabilities themselves or flip the display toggle to show them in the table.</p>
+<p>It is worth keeping in mind what a red cell actually means. The comparison is against waiting a minute, so a red cell with five minutes left says “not yet” rather than “never.” Since the table works in one-minute chunks and the cards work second by second, the two will not always agree right around the switch point. With the defaults the cards say a team down one should pull at 3:45, and the table turns green at the 4:00 row because most of that minute comes after the switch.</p>
+<p>The numbers for teams down three or four goals are tiny because those teams are almost certain to lose no matter what they do. With the defaults the cards say to pull with 17:37 left when down three and at any point in the third when down four, but the differences in the table never get much above a tenth of a percentage point.</p>
+</section>
+<section id="team-quality" class="level2">
+<h2 class="anchored" data-anchor-id="team-quality">Team Quality</h2>
+<p>The two sliders let you change how good the team in question is, and they start at the league average of 2.52 goals per 60 at 5v5. Moving them does two things. Every scoring rate gets scaled by the team’s 5v5 rate relative to league average, so a team that scores 20% more at 5v5 is assumed to score 20% more at 6v5 as well, and a team that allows 20% fewer goals at 5v5 is assumed to allow 20% fewer empty netters. The win probability model also shifts based on the team quality terms it learned from the data, with a separate small model handling overtime results. The opponent is treated as league average throughout. I am not totally sold on the empty net part (a puck that gets cleared out of the zone has a decent chance of going in no matter how good your defensemen are), but it seemed more reasonable than assuming no relationship at all.</p>
+<p>Better teams should pull earlier. A team scoring 3.1 goals per 60 and allowing 2.1 at 5v5 should pull at 6:19 when down one, while a team scoring 2.1 and allowing 3.0 should hang on until 2:38. The good team gets more out of the extra attacker and does a better job of keeping pucks out of the empty net.</p>
+</section>
+<section id="special-teams" class="level2">
+<h2 class="anchored" data-anchor-id="special-teams">Special Teams</h2>
+<p>The strength toggle sets the situation the trailing team is in. On the power play, pulling the goalie makes it 6v4. When the trailing team is shorthanded, pulling only gets it back to five skaters a side (or a 5v4 if the teams are playing 4v4), and either way the net is still empty. The cards assume the penalty is in effect at that moment. The table starts a penalty at each row’s time with however much time the penalty slider says is left on it, and once the penalty expires the game goes back to 5v5. A goal by the team on the power play ends the penalty early like it would for any minor, while coincidental minors at 4v4 run their full length.</p>
+<p>The power play is where the answer moves the most. With the defaults, a team down one on the power play should pull with 11:51 left. That is because 6v4 hockey is so lopsided in the trailing team’s favor (12.7 goals for per 60 against 12.2 against, compared to 7.7 and 24.8 at 6v5). Teams barely ever do this though, with only 384 minutes of 6v4 time across three seasons, so I would take that one with a grain of salt.</p>
+</section>
+<section id="limitations" class="level2">
+<h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
+<p>There are some limitations I want to be upfront about. Pulling the goalie while shorthanded or at 4v4 almost never happens (22 and 52 minutes across all three seasons), which is not nearly enough to measure scoring rates. For those two situations I blended the observed numbers with the 6v5 rates, giving the 6v5 rates the weight of 120 minutes of play, so treat them as rough. The win probability model also does not know how much time is left on a penalty. It knows a team is on the power play but not whether the power play just started or is about to expire, so the special teams values are averages over all of that.</p>
+<p>The model also treats every second of a given situation the same. In reality, where the puck is matters a ton. Pulling the goalie right after winning an offensive zone faceoff is a much better bet than pulling with the puck in your own end, and that is a big part of how teams actually make this decision in real time. Folding in faceoff location would make this a lot more useful for an actual bench, but that is a project for another day. If you have questions or quibbles, feel free to reach out via any of the avenues outlined in the About tab of the site.</p>
+<div class="cell hidden">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb6" data-startfrom="166" data-source-offset="-1"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 165;"><span id="cb6-166"><a href="#cb6-166" aria-hidden="true" tabindex="-1"></a>modelData <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"goalie_pull_model.json"</span>)<span class="op">.</span><span class="fu">json</span>()</span>
+<span id="cb6-167"><a href="#cb6-167" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-168"><a href="#cb6-168" aria-hidden="true" tabindex="-1"></a>baseRate <span class="op">=</span> modelData<span class="op">.</span><span class="at">league_5v5_gf60</span></span>
+<span id="cb6-169"><a href="#cb6-169" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-170"><a href="#cb6-170" aria-hidden="true" tabindex="-1"></a>defaultRates <span class="op">=</span> {</span>
+<span id="cb6-171"><a href="#cb6-171" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> r <span class="op">=</span> modelData<span class="op">.</span><span class="at">rates</span><span class="op">;</span></span>
+<span id="cb6-172"><a href="#cb6-172" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> row <span class="op">=</span> (s<span class="op">,</span> label<span class="op">,</span> pulledLabel) <span class="kw">=&gt;</span> ({</span>
+<span id="cb6-173"><a href="#cb6-173" aria-hidden="true" tabindex="-1"></a>    label<span class="op">,</span> pulledLabel<span class="op">,</span></span>
+<span id="cb6-174"><a href="#cb6-174" aria-hidden="true" tabindex="-1"></a>    <span class="dt">stayF</span><span class="op">:</span> <span class="op">+</span>r[s]<span class="op">.</span><span class="at">gf60</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="op">,</span> <span class="dt">stayA</span><span class="op">:</span> <span class="op">+</span>r[s]<span class="op">.</span><span class="at">ga60</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="op">,</span></span>
+<span id="cb6-175"><a href="#cb6-175" aria-hidden="true" tabindex="-1"></a>    <span class="dt">pullF</span><span class="op">:</span> <span class="op">+</span>r[s <span class="op">+</span> <span class="st">"_pulled"</span>]<span class="op">.</span><span class="at">gf60</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="op">,</span> <span class="dt">pullA</span><span class="op">:</span> <span class="op">+</span>r[s <span class="op">+</span> <span class="st">"_pulled"</span>]<span class="op">.</span><span class="at">ga60</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="op">,</span></span>
+<span id="cb6-176"><a href="#cb6-176" aria-hidden="true" tabindex="-1"></a>    <span class="dt">sample</span><span class="op">:</span> <span class="vs">`</span><span class="sc">${</span><span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(r[s]<span class="op">.</span><span class="at">minutes</span>)<span class="op">.</span><span class="fu">toLocaleString</span>()<span class="sc">}</span><span class="vs"> min in, </span><span class="sc">${</span><span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(r[s <span class="op">+</span> <span class="st">"_pulled"</span>]<span class="op">.</span><span class="at">minutes</span>)<span class="op">.</span><span class="fu">toLocaleString</span>()<span class="sc">}</span><span class="vs"> min pulled (</span><span class="sc">${</span>r[s <span class="op">+</span> <span class="st">"_pulled"</span>]<span class="op">.</span><span class="at">gf</span><span class="op">.</span><span class="fu">toLocaleString</span>()<span class="sc">}</span><span class="vs"> GF, </span><span class="sc">${</span>r[s <span class="op">+</span> <span class="st">"_pulled"</span>]<span class="op">.</span><span class="at">ga</span><span class="op">.</span><span class="fu">toLocaleString</span>()<span class="sc">}</span><span class="vs"> GA)`</span></span>
+<span id="cb6-177"><a href="#cb6-177" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb6-178"><a href="#cb6-178" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> {</span>
+<span id="cb6-179"><a href="#cb6-179" aria-hidden="true" tabindex="-1"></a>    <span class="dt">ev</span><span class="op">:</span> <span class="fu">row</span>(<span class="st">"ev"</span><span class="op">,</span> <span class="st">"5v5"</span><span class="op">,</span> <span class="st">"6v5"</span>)<span class="op">,</span></span>
+<span id="cb6-180"><a href="#cb6-180" aria-hidden="true" tabindex="-1"></a>    <span class="dt">pp</span><span class="op">:</span> <span class="fu">row</span>(<span class="st">"pp"</span><span class="op">,</span> <span class="st">"5v4 (power play)"</span><span class="op">,</span> <span class="st">"6v4"</span>)<span class="op">,</span></span>
+<span id="cb6-181"><a href="#cb6-181" aria-hidden="true" tabindex="-1"></a>    <span class="dt">pk</span><span class="op">:</span> <span class="fu">row</span>(<span class="st">"pk"</span><span class="op">,</span> <span class="st">"4v5 (shorthanded)"</span><span class="op">,</span> <span class="st">"5v5, empty net"</span>)<span class="op">,</span></span>
+<span id="cb6-182"><a href="#cb6-182" aria-hidden="true" tabindex="-1"></a>    <span class="st">"44"</span><span class="op">:</span> <span class="fu">row</span>(<span class="st">"44"</span><span class="op">,</span> <span class="st">"4v4"</span><span class="op">,</span> <span class="st">"5v4, empty net"</span>)</span>
+<span id="cb6-183"><a href="#cb6-183" aria-hidden="true" tabindex="-1"></a>  }<span class="op">;</span></span>
+<span id="cb6-184"><a href="#cb6-184" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb6-185"><a href="#cb6-185" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-186"><a href="#cb6-186" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">el</span>(tag<span class="op">,</span> attrs <span class="op">=</span> {}<span class="op">,</span> <span class="op">...</span>children) {</span>
+<span id="cb6-187"><a href="#cb6-187" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> n <span class="op">=</span> <span class="bu">document</span><span class="op">.</span><span class="fu">createElement</span>(tag)<span class="op">;</span></span>
+<span id="cb6-188"><a href="#cb6-188" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (<span class="kw">const</span> [k<span class="op">,</span> v] <span class="kw">of</span> <span class="bu">Object</span><span class="op">.</span><span class="fu">entries</span>(attrs)) {</span>
+<span id="cb6-189"><a href="#cb6-189" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (k <span class="op">===</span> <span class="st">"style"</span>) n<span class="op">.</span><span class="at">style</span><span class="op">.</span><span class="at">cssText</span> <span class="op">=</span> v<span class="op">;</span></span>
+<span id="cb6-190"><a href="#cb6-190" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span> n<span class="op">.</span><span class="fu">setAttribute</span>(k<span class="op">,</span> v)<span class="op">;</span></span>
+<span id="cb6-191"><a href="#cb6-191" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb6-192"><a href="#cb6-192" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (<span class="kw">const</span> c <span class="kw">of</span> children<span class="op">.</span><span class="fu">flat</span>()) {</span>
+<span id="cb6-193"><a href="#cb6-193" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (c <span class="op">===</span> <span class="kw">null</span> <span class="op">||</span> c <span class="op">===</span> <span class="kw">undefined</span> <span class="op">||</span> c <span class="op">===</span> <span class="kw">false</span>) <span class="cf">continue</span><span class="op">;</span></span>
+<span id="cb6-194"><a href="#cb6-194" aria-hidden="true" tabindex="-1"></a>    n<span class="op">.</span><span class="fu">append</span>(c <span class="kw">instanceof</span> <span class="bu">Node</span> <span class="op">?</span> c <span class="op">:</span> <span class="bu">String</span>(c))<span class="op">;</span></span>
+<span id="cb6-195"><a href="#cb6-195" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb6-196"><a href="#cb6-196" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> n<span class="op">;</span></span>
+<span id="cb6-197"><a href="#cb6-197" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb6-198"><a href="#cb6-198" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-199"><a href="#cb6-199" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">rateEditor</span>(defaults) {</span>
+<span id="cb6-200"><a href="#cb6-200" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> keys <span class="op">=</span> [<span class="st">"stayF"</span><span class="op">,</span> <span class="st">"stayA"</span><span class="op">,</span> <span class="st">"pullF"</span><span class="op">,</span> <span class="st">"pullA"</span>]<span class="op">;</span></span>
+<span id="cb6-201"><a href="#cb6-201" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> clone <span class="op">=</span> () <span class="kw">=&gt;</span> <span class="bu">JSON</span><span class="op">.</span><span class="fu">parse</span>(<span class="bu">JSON</span><span class="op">.</span><span class="fu">stringify</span>(defaults))<span class="op">;</span></span>
+<span id="cb6-202"><a href="#cb6-202" aria-hidden="true" tabindex="-1"></a>  <span class="kw">let</span> value <span class="op">=</span> <span class="fu">clone</span>()<span class="op">;</span></span>
+<span id="cb6-203"><a href="#cb6-203" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> form <span class="op">=</span> <span class="fu">el</span>(<span class="st">"div"</span>)<span class="op">;</span></span>
+<span id="cb6-204"><a href="#cb6-204" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> notify <span class="op">=</span> () <span class="kw">=&gt;</span> form<span class="op">.</span><span class="fu">dispatchEvent</span>(<span class="kw">new</span> <span class="bu">Event</span>(<span class="st">"input"</span><span class="op">,</span> {<span class="dt">bubbles</span><span class="op">:</span> <span class="kw">true</span>}))<span class="op">;</span></span>
+<span id="cb6-205"><a href="#cb6-205" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> inputs <span class="op">=</span> []<span class="op">;</span></span>
+<span id="cb6-206"><a href="#cb6-206" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> rows <span class="op">=</span> [<span class="st">"ev"</span><span class="op">,</span> <span class="st">"pp"</span><span class="op">,</span> <span class="st">"pk"</span><span class="op">,</span> <span class="st">"44"</span>]<span class="op">.</span><span class="fu">map</span>((s) <span class="kw">=&gt;</span> [s<span class="op">,</span> defaults[s]])<span class="op">.</span><span class="fu">map</span>(([s<span class="op">,</span> row]) <span class="kw">=&gt;</span> {</span>
+<span id="cb6-207"><a href="#cb6-207" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> cells <span class="op">=</span> keys<span class="op">.</span><span class="fu">map</span>((k) <span class="kw">=&gt;</span> {</span>
+<span id="cb6-208"><a href="#cb6-208" aria-hidden="true" tabindex="-1"></a>      <span class="kw">const</span> inp <span class="op">=</span> <span class="fu">el</span>(<span class="st">"input"</span><span class="op">,</span> {<span class="dt">type</span><span class="op">:</span> <span class="st">"number"</span><span class="op">,</span> <span class="dt">min</span><span class="op">:</span> <span class="st">"0"</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="st">"0.1"</span><span class="op">,</span></span>
+<span id="cb6-209"><a href="#cb6-209" aria-hidden="true" tabindex="-1"></a>                               <span class="dt">class</span><span class="op">:</span> <span class="st">"form-control form-control-sm"</span><span class="op">,</span> <span class="dt">style</span><span class="op">:</span> <span class="st">"width:5.5em"</span>})<span class="op">;</span></span>
+<span id="cb6-210"><a href="#cb6-210" aria-hidden="true" tabindex="-1"></a>      inp<span class="op">.</span><span class="at">value</span> <span class="op">=</span> row[k]<span class="op">;</span></span>
+<span id="cb6-211"><a href="#cb6-211" aria-hidden="true" tabindex="-1"></a>      inp<span class="op">.</span><span class="at">oninput</span> <span class="op">=</span> () <span class="kw">=&gt;</span> {</span>
+<span id="cb6-212"><a href="#cb6-212" aria-hidden="true" tabindex="-1"></a>        <span class="kw">const</span> x <span class="op">=</span> <span class="pp">parseFloat</span>(inp<span class="op">.</span><span class="at">value</span>)<span class="op">;</span></span>
+<span id="cb6-213"><a href="#cb6-213" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> (<span class="bu">Number</span><span class="op">.</span><span class="fu">isFinite</span>(x) <span class="op">&amp;&amp;</span> x <span class="op">&gt;=</span> <span class="dv">0</span>) {</span>
+<span id="cb6-214"><a href="#cb6-214" aria-hidden="true" tabindex="-1"></a>          value <span class="op">=</span> {<span class="op">...</span>value<span class="op">,</span> [s]<span class="op">:</span> {<span class="op">...</span>value[s]<span class="op">,</span> [k]<span class="op">:</span> x}}<span class="op">;</span></span>
+<span id="cb6-215"><a href="#cb6-215" aria-hidden="true" tabindex="-1"></a>          <span class="fu">notify</span>()<span class="op">;</span></span>
+<span id="cb6-216"><a href="#cb6-216" aria-hidden="true" tabindex="-1"></a>        }</span>
+<span id="cb6-217"><a href="#cb6-217" aria-hidden="true" tabindex="-1"></a>      }<span class="op">;</span></span>
+<span id="cb6-218"><a href="#cb6-218" aria-hidden="true" tabindex="-1"></a>      inputs<span class="op">.</span><span class="fu">push</span>([s<span class="op">,</span> k<span class="op">,</span> inp])<span class="op">;</span></span>
+<span id="cb6-219"><a href="#cb6-219" aria-hidden="true" tabindex="-1"></a>      <span class="cf">return</span> <span class="fu">el</span>(<span class="st">"td"</span><span class="op">,</span> {}<span class="op">,</span> inp)<span class="op">;</span></span>
+<span id="cb6-220"><a href="#cb6-220" aria-hidden="true" tabindex="-1"></a>    })<span class="op">;</span></span>
+<span id="cb6-221"><a href="#cb6-221" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="fu">el</span>(<span class="st">"tr"</span><span class="op">,</span> {}<span class="op">,</span></span>
+<span id="cb6-222"><a href="#cb6-222" aria-hidden="true" tabindex="-1"></a>      <span class="fu">el</span>(<span class="st">"th"</span><span class="op">,</span> {<span class="dt">scope</span><span class="op">:</span> <span class="st">"row"</span>}<span class="op">,</span> row<span class="op">.</span><span class="at">label</span>)<span class="op">,</span> cells[<span class="dv">0</span>]<span class="op">,</span> cells[<span class="dv">1</span>]<span class="op">,</span></span>
+<span id="cb6-223"><a href="#cb6-223" aria-hidden="true" tabindex="-1"></a>      <span class="fu">el</span>(<span class="st">"td"</span><span class="op">,</span> {}<span class="op">,</span> row<span class="op">.</span><span class="at">pulledLabel</span>)<span class="op">,</span> cells[<span class="dv">2</span>]<span class="op">,</span> cells[<span class="dv">3</span>]<span class="op">,</span></span>
+<span id="cb6-224"><a href="#cb6-224" aria-hidden="true" tabindex="-1"></a>      <span class="fu">el</span>(<span class="st">"td"</span><span class="op">,</span> {<span class="dt">class</span><span class="op">:</span> <span class="st">"rate-sample"</span>}<span class="op">,</span> row<span class="op">.</span><span class="at">sample</span>))<span class="op">;</span></span>
+<span id="cb6-225"><a href="#cb6-225" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb6-226"><a href="#cb6-226" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> headers <span class="op">=</span> [<span class="st">"Trailing team at"</span><span class="op">,</span> <span class="st">"Goalie in: GF/60"</span><span class="op">,</span> <span class="st">"Goalie in: GA/60"</span><span class="op">,</span></span>
+<span id="cb6-227"><a href="#cb6-227" aria-hidden="true" tabindex="-1"></a>                   <span class="st">"Goalie pulled plays at"</span><span class="op">,</span> <span class="st">"Pulled: GF/60"</span><span class="op">,</span> <span class="st">"Pulled: GA/60"</span><span class="op">,</span> <span class="st">"Sample"</span>]<span class="op">;</span></span>
+<span id="cb6-228"><a href="#cb6-228" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> reset <span class="op">=</span> <span class="fu">el</span>(<span class="st">"button"</span><span class="op">,</span> {<span class="dt">type</span><span class="op">:</span> <span class="st">"button"</span><span class="op">,</span> <span class="dt">class</span><span class="op">:</span> <span class="st">"btn btn-sm btn-outline-secondary"</span>}<span class="op">,</span> <span class="st">"Reset to defaults"</span>)<span class="op">;</span></span>
+<span id="cb6-229"><a href="#cb6-229" aria-hidden="true" tabindex="-1"></a>  form<span class="op">.</span><span class="fu">append</span>(</span>
+<span id="cb6-230"><a href="#cb6-230" aria-hidden="true" tabindex="-1"></a>    <span class="fu">el</span>(<span class="st">"div"</span><span class="op">,</span> {<span class="dt">class</span><span class="op">:</span> <span class="st">"table-responsive"</span>}<span class="op">,</span></span>
+<span id="cb6-231"><a href="#cb6-231" aria-hidden="true" tabindex="-1"></a>      <span class="fu">el</span>(<span class="st">"table"</span><span class="op">,</span> {<span class="dt">class</span><span class="op">:</span> <span class="st">"table table-sm align-middle"</span><span class="op">,</span> <span class="dt">style</span><span class="op">:</span> <span class="st">"width:auto"</span>}<span class="op">,</span></span>
+<span id="cb6-232"><a href="#cb6-232" aria-hidden="true" tabindex="-1"></a>        <span class="fu">el</span>(<span class="st">"thead"</span><span class="op">,</span> {}<span class="op">,</span> <span class="fu">el</span>(<span class="st">"tr"</span><span class="op">,</span> {}<span class="op">,</span> headers<span class="op">.</span><span class="fu">map</span>((h) <span class="kw">=&gt;</span> <span class="fu">el</span>(<span class="st">"th"</span><span class="op">,</span> {}<span class="op">,</span> h))))<span class="op">,</span></span>
+<span id="cb6-233"><a href="#cb6-233" aria-hidden="true" tabindex="-1"></a>        <span class="fu">el</span>(<span class="st">"tbody"</span><span class="op">,</span> {}<span class="op">,</span> rows)))<span class="op">,</span></span>
+<span id="cb6-234"><a href="#cb6-234" aria-hidden="true" tabindex="-1"></a>    reset)<span class="op">;</span></span>
+<span id="cb6-235"><a href="#cb6-235" aria-hidden="true" tabindex="-1"></a>  reset<span class="op">.</span><span class="at">onclick</span> <span class="op">=</span> () <span class="kw">=&gt;</span> {</span>
+<span id="cb6-236"><a href="#cb6-236" aria-hidden="true" tabindex="-1"></a>    value <span class="op">=</span> <span class="fu">clone</span>()<span class="op">;</span></span>
+<span id="cb6-237"><a href="#cb6-237" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (<span class="kw">const</span> [s<span class="op">,</span> k<span class="op">,</span> inp] <span class="kw">of</span> inputs) inp<span class="op">.</span><span class="at">value</span> <span class="op">=</span> value[s][k]<span class="op">;</span></span>
+<span id="cb6-238"><a href="#cb6-238" aria-hidden="true" tabindex="-1"></a>    <span class="fu">notify</span>()<span class="op">;</span></span>
+<span id="cb6-239"><a href="#cb6-239" aria-hidden="true" tabindex="-1"></a>  }<span class="op">;</span></span>
+<span id="cb6-240"><a href="#cb6-240" aria-hidden="true" tabindex="-1"></a>  <span class="bu">Object</span><span class="op">.</span><span class="fu">defineProperty</span>(form<span class="op">,</span> <span class="st">"value"</span><span class="op">,</span> {<span class="kw">get</span><span class="op">:</span> () <span class="kw">=&gt;</span> value<span class="op">,</span> <span class="kw">set</span><span class="op">:</span> (v) <span class="kw">=&gt;</span> { value <span class="op">=</span> v<span class="op">;</span> }})<span class="op">;</span></span>
+<span id="cb6-241"><a href="#cb6-241" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> form<span class="op">;</span></span>
+<span id="cb6-242"><a href="#cb6-242" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb6-243"><a href="#cb6-243" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-244"><a href="#cb6-244" aria-hidden="true" tabindex="-1"></a>fmtClock <span class="op">=</span> (sec) <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span><span class="bu">Math</span><span class="op">.</span><span class="fu">floor</span>(sec <span class="op">/</span> <span class="dv">60</span>)<span class="sc">}</span><span class="vs">:</span><span class="sc">${</span><span class="bu">String</span>(<span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(sec <span class="op">%</span> <span class="dv">60</span>))<span class="op">.</span><span class="fu">padStart</span>(<span class="dv">2</span><span class="op">,</span> <span class="st">"0"</span>)<span class="sc">}</span><span class="vs">`</span></span>
+<span id="cb6-245"><a href="#cb6-245" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-246"><a href="#cb6-246" aria-hidden="true" tabindex="-1"></a><span class="co">// ---- Win probability -------------------------------------------------------------</span></span>
+<span id="cb6-247"><a href="#cb6-247" aria-hidden="true" tabindex="-1"></a><span class="co">// Logit grid from the play-by-play model for a league average team against a</span></span>
+<span id="cb6-248"><a href="#cb6-248" aria-hidden="true" tabindex="-1"></a><span class="co">// league average opponent, plus terms that shift it for team quality.</span></span>
+<span id="cb6-249"><a href="#cb6-249" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-250"><a href="#cb6-250" aria-hidden="true" tabindex="-1"></a>wpModel <span class="op">=</span> {</span>
+<span id="cb6-251"><a href="#cb6-251" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> g <span class="op">=</span> modelData<span class="op">.</span><span class="at">wp</span><span class="op">,</span> q <span class="op">=</span> g<span class="op">.</span><span class="at">quality</span><span class="op">;</span></span>
+<span id="cb6-252"><a href="#cb6-252" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> dGF <span class="op">=</span> gf <span class="op">-</span> baseRate<span class="op">,</span> dGA <span class="op">=</span> ga <span class="op">-</span> baseRate<span class="op">;</span>   <span class="co">// opponent is league average</span></span>
+<span id="cb6-253"><a href="#cb6-253" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> otP <span class="op">=</span> <span class="dv">1</span> <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">exp</span>(<span class="op">-</span>(g<span class="op">.</span><span class="at">ot</span><span class="op">.</span><span class="at">intercept</span> <span class="op">+</span> g<span class="op">.</span><span class="at">ot</span><span class="op">.</span><span class="at">dgf</span> <span class="op">*</span> dGF <span class="op">+</span> g<span class="op">.</span><span class="at">ot</span><span class="op">.</span><span class="at">dga</span> <span class="op">*</span> dGA)))<span class="op">;</span></span>
+<span id="cb6-254"><a href="#cb6-254" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> gridLogit <span class="op">=</span> (s<span class="op">,</span> d<span class="op">,</span> rem) <span class="kw">=&gt;</span> {</span>
+<span id="cb6-255"><a href="#cb6-255" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> arr <span class="op">=</span> g<span class="op">.</span><span class="at">logit</span>[s][<span class="bu">String</span>(d)]<span class="op">;</span></span>
+<span id="cb6-256"><a href="#cb6-256" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> x <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(rem<span class="op">,</span> <span class="dv">1200</span>) <span class="op">/</span> g<span class="op">.</span><span class="at">step</span><span class="op">;</span></span>
+<span id="cb6-257"><a href="#cb6-257" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> i <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(arr<span class="op">.</span><span class="at">length</span> <span class="op">-</span> <span class="dv">2</span><span class="op">,</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">floor</span>(x))<span class="op">;</span></span>
+<span id="cb6-258"><a href="#cb6-258" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> f <span class="op">=</span> x <span class="op">-</span> i<span class="op">;</span></span>
+<span id="cb6-259"><a href="#cb6-259" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> arr[i] <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> f) <span class="op">+</span> arr[i <span class="op">+</span> <span class="dv">1</span>] <span class="op">*</span> f<span class="op">;</span></span>
+<span id="cb6-260"><a href="#cb6-260" aria-hidden="true" tabindex="-1"></a>  }<span class="op">;</span></span>
+<span id="cb6-261"><a href="#cb6-261" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> W <span class="op">=</span> (s<span class="op">,</span> d<span class="op">,</span> rem) <span class="kw">=&gt;</span> {</span>
+<span id="cb6-262"><a href="#cb6-262" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (rem <span class="op">&lt;=</span> <span class="dv">0</span>) <span class="cf">return</span> d <span class="op">&gt;</span> <span class="dv">0</span> <span class="op">?</span> <span class="dv">1</span> <span class="op">:</span> d <span class="op">&lt;</span> <span class="dv">0</span> <span class="op">?</span> <span class="dv">0</span> <span class="op">:</span> otP<span class="op">;</span></span>
+<span id="cb6-263"><a href="#cb6-263" aria-hidden="true" tabindex="-1"></a>    <span class="kw">let</span> lg<span class="op">;</span></span>
+<span id="cb6-264"><a href="#cb6-264" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (d <span class="op">&lt;</span> g<span class="op">.</span><span class="at">d_min</span> <span class="op">||</span> d <span class="op">&gt;</span> g<span class="op">.</span><span class="at">d_max</span>) {</span>
+<span id="cb6-265"><a href="#cb6-265" aria-hidden="true" tabindex="-1"></a>      <span class="co">// Beyond the fitted range, continue the trend from the last two scores.</span></span>
+<span id="cb6-266"><a href="#cb6-266" aria-hidden="true" tabindex="-1"></a>      <span class="kw">const</span> edge <span class="op">=</span> d <span class="op">&lt;</span> g<span class="op">.</span><span class="at">d_min</span> <span class="op">?</span> g<span class="op">.</span><span class="at">d_min</span> <span class="op">:</span> g<span class="op">.</span><span class="at">d_max</span><span class="op">,</span> inner <span class="op">=</span> d <span class="op">&lt;</span> g<span class="op">.</span><span class="at">d_min</span> <span class="op">?</span> edge <span class="op">+</span> <span class="dv">1</span> <span class="op">:</span> edge <span class="op">-</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb6-267"><a href="#cb6-267" aria-hidden="true" tabindex="-1"></a>      <span class="kw">const</span> a <span class="op">=</span> <span class="fu">gridLogit</span>(s<span class="op">,</span> edge<span class="op">,</span> rem)<span class="op">,</span> b <span class="op">=</span> <span class="fu">gridLogit</span>(s<span class="op">,</span> inner<span class="op">,</span> rem)<span class="op">;</span></span>
+<span id="cb6-268"><a href="#cb6-268" aria-hidden="true" tabindex="-1"></a>      lg <span class="op">=</span> a <span class="op">+</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">abs</span>(d <span class="op">-</span> edge) <span class="op">*</span> (a <span class="op">-</span> b)<span class="op">;</span></span>
+<span id="cb6-269"><a href="#cb6-269" aria-hidden="true" tabindex="-1"></a>    } <span class="cf">else</span> {</span>
+<span id="cb6-270"><a href="#cb6-270" aria-hidden="true" tabindex="-1"></a>      lg <span class="op">=</span> <span class="fu">gridLogit</span>(s<span class="op">,</span> d<span class="op">,</span> rem)<span class="op">;</span></span>
+<span id="cb6-271"><a href="#cb6-271" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb6-272"><a href="#cb6-272" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> rm <span class="op">=</span> rem <span class="op">/</span> <span class="dv">60</span><span class="op">;</span></span>
+<span id="cb6-273"><a href="#cb6-273" aria-hidden="true" tabindex="-1"></a>    lg <span class="op">+=</span> (q<span class="op">.</span><span class="at">dgf</span> <span class="op">+</span> q<span class="op">.</span><span class="at">dgf_rem_min</span> <span class="op">*</span> rm) <span class="op">*</span> dGF <span class="op">+</span> (q<span class="op">.</span><span class="at">dga</span> <span class="op">+</span> q<span class="op">.</span><span class="at">dga_rem_min</span> <span class="op">*</span> rm) <span class="op">*</span> dGA<span class="op">;</span></span>
+<span id="cb6-274"><a href="#cb6-274" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">1</span> <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">exp</span>(<span class="op">-</span>lg))<span class="op">;</span></span>
+<span id="cb6-275"><a href="#cb6-275" aria-hidden="true" tabindex="-1"></a>  }<span class="op">;</span></span>
+<span id="cb6-276"><a href="#cb6-276" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> {W<span class="op">,</span> otP}<span class="op">;</span></span>
+<span id="cb6-277"><a href="#cb6-277" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb6-278"><a href="#cb6-278" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-279"><a href="#cb6-279" aria-hidden="true" tabindex="-1"></a><span class="co">// ---- Decision -------------------------------------------------------------------</span></span>
+<span id="cb6-280"><a href="#cb6-280" aria-hidden="true" tabindex="-1"></a><span class="co">// Score differential d (trailing team minus opponent) runs from -D to +D.</span></span>
+<span id="cb6-281"><a href="#cb6-281" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-282"><a href="#cb6-282" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> {</span>
+<span id="cb6-283"><a href="#cb6-283" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> D <span class="op">=</span> <span class="dv">6</span><span class="op">,</span> NW <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> D <span class="op">+</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb6-284"><a href="#cb6-284" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> {W<span class="op">,</span> otP} <span class="op">=</span> wpModel<span class="op">;</span></span>
+<span id="cb6-285"><a href="#cb6-285" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> offMult <span class="op">=</span> gf <span class="op">/</span> baseRate<span class="op">,</span> defMult <span class="op">=</span> ga <span class="op">/</span> baseRate<span class="op">;</span></span>
+<span id="cb6-286"><a href="#cb6-286" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> perSec <span class="op">=</span> (s<span class="op">,</span> pulled) <span class="kw">=&gt;</span> {</span>
+<span id="cb6-287"><a href="#cb6-287" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> r <span class="op">=</span> rates[s]<span class="op">;</span></span>
+<span id="cb6-288"><a href="#cb6-288" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> pulled</span>
+<span id="cb6-289"><a href="#cb6-289" aria-hidden="true" tabindex="-1"></a>      <span class="op">?</span> [r<span class="op">.</span><span class="at">pullF</span> <span class="op">*</span> offMult <span class="op">/</span> <span class="dv">3600</span><span class="op">,</span> r<span class="op">.</span><span class="at">pullA</span> <span class="op">*</span> defMult <span class="op">/</span> <span class="dv">3600</span>]</span>
+<span id="cb6-290"><a href="#cb6-290" aria-hidden="true" tabindex="-1"></a>      <span class="op">:</span> [r<span class="op">.</span><span class="at">stayF</span> <span class="op">*</span> offMult <span class="op">/</span> <span class="dv">3600</span><span class="op">,</span> r<span class="op">.</span><span class="at">stayA</span> <span class="op">*</span> defMult <span class="op">/</span> <span class="dv">3600</span>]<span class="op">;</span></span>
+<span id="cb6-291"><a href="#cb6-291" aria-hidden="true" tabindex="-1"></a>  }<span class="op">;</span></span>
+<span id="cb6-292"><a href="#cb6-292" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> afterFor <span class="op">=</span> (s) <span class="kw">=&gt;</span> (s <span class="op">===</span> <span class="st">"pp"</span> <span class="op">?</span> <span class="st">"ev"</span> <span class="op">:</span> s)<span class="op">;</span>      <span class="co">// a PP goal ends our power play</span></span>
+<span id="cb6-293"><a href="#cb6-293" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> afterAgainst <span class="op">=</span> (s) <span class="kw">=&gt;</span> (s <span class="op">===</span> <span class="st">"pk"</span> <span class="op">?</span> <span class="st">"ev"</span> <span class="op">:</span> s)<span class="op">;</span>  <span class="co">// their PP goal ends it</span></span>
+<span id="cb6-294"><a href="#cb6-294" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-295"><a href="#cb6-295" aria-hidden="true" tabindex="-1"></a>  <span class="co">// One second of play with the choice fixed: "pull" (goalie out while</span></span>
+<span id="cb6-296"><a href="#cb6-296" aria-hidden="true" tabindex="-1"></a>  <span class="co">// trailing) or "stay". cont / onFor / onAgainst are next-second values.</span></span>
+<span id="cb6-297"><a href="#cb6-297" aria-hidden="true" tabindex="-1"></a>  <span class="kw">function</span> <span class="fu">step</span>(s<span class="op">,</span> policy<span class="op">,</span> cont<span class="op">,</span> onFor<span class="op">,</span> onAgainst) {</span>
+<span id="cb6-298"><a href="#cb6-298" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> [sf<span class="op">,</span> sa] <span class="op">=</span> <span class="fu">perSec</span>(s<span class="op">,</span> <span class="kw">false</span>)<span class="op">;</span></span>
+<span id="cb6-299"><a href="#cb6-299" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> [pf<span class="op">,</span> pa] <span class="op">=</span> <span class="fu">perSec</span>(s<span class="op">,</span> <span class="kw">true</span>)<span class="op">;</span></span>
+<span id="cb6-300"><a href="#cb6-300" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> v <span class="op">=</span> <span class="kw">new</span> <span class="bu">Float64Array</span>(NW)<span class="op">;</span></span>
+<span id="cb6-301"><a href="#cb6-301" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (<span class="kw">let</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> NW<span class="op">;</span> i<span class="op">++</span>) {</span>
+<span id="cb6-302"><a href="#cb6-302" aria-hidden="true" tabindex="-1"></a>      <span class="kw">const</span> pulled <span class="op">=</span> policy <span class="op">===</span> <span class="st">"pull"</span> <span class="op">&amp;&amp;</span> i <span class="op">&lt;</span> D<span class="op">;</span></span>
+<span id="cb6-303"><a href="#cb6-303" aria-hidden="true" tabindex="-1"></a>      <span class="kw">const</span> f <span class="op">=</span> pulled <span class="op">?</span> pf <span class="op">:</span> sf<span class="op">,</span> a <span class="op">=</span> pulled <span class="op">?</span> pa <span class="op">:</span> sa<span class="op">;</span></span>
+<span id="cb6-304"><a href="#cb6-304" aria-hidden="true" tabindex="-1"></a>      v[i] <span class="op">=</span> f <span class="op">*</span> onFor[<span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(NW <span class="op">-</span> <span class="dv">1</span><span class="op">,</span> i <span class="op">+</span> <span class="dv">1</span>)] <span class="op">+</span> a <span class="op">*</span> onAgainst[<span class="bu">Math</span><span class="op">.</span><span class="fu">max</span>(<span class="dv">0</span><span class="op">,</span> i <span class="op">-</span> <span class="dv">1</span>)] <span class="op">+</span> (<span class="dv">1</span> <span class="op">-</span> f <span class="op">-</span> a) <span class="op">*</span> cont[i]<span class="op">;</span></span>
+<span id="cb6-305"><a href="#cb6-305" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb6-306"><a href="#cb6-306" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> v<span class="op">;</span></span>
+<span id="cb6-307"><a href="#cb6-307" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb6-308"><a href="#cb6-308" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> wpVec <span class="op">=</span> (s<span class="op">,</span> rem) <span class="kw">=&gt;</span> <span class="bu">Float64Array</span><span class="op">.</span><span class="fu">from</span>({<span class="dt">length</span><span class="op">:</span> NW}<span class="op">,</span> (_<span class="op">,</span> i) <span class="kw">=&gt;</span> <span class="fu">W</span>(s<span class="op">,</span> i <span class="op">-</span> D<span class="op">,</span> rem))<span class="op">;</span></span>
+<span id="cb6-309"><a href="#cb6-309" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-310"><a href="#cb6-310" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Win probabilities with t0 seconds left when the choice for the next L</span></span>
+<span id="cb6-311"><a href="#cb6-311" aria-hidden="true" tabindex="-1"></a>  <span class="co">// seconds is fixed, after which the team's chances are read off the win</span></span>
+<span id="cb6-312"><a href="#cb6-312" aria-hidden="true" tabindex="-1"></a>  <span class="co">// probability model. A penalty of P seconds starts at t0 for special teams.</span></span>
+<span id="cb6-313"><a href="#cb6-313" aria-hidden="true" tabindex="-1"></a>  <span class="kw">function</span> <span class="fu">windowValue</span>(s<span class="op">,</span> t0<span class="op">,</span> P<span class="op">,</span> policy<span class="op">,</span> L) {</span>
+<span id="cb6-314"><a href="#cb6-314" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> tEnd <span class="op">=</span> t0 <span class="op">-</span> L<span class="op">;</span></span>
+<span id="cb6-315"><a href="#cb6-315" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> penEnd <span class="op">=</span> t0 <span class="op">-</span> P<span class="op">;</span>              <span class="co">// the penalty is in effect while t &gt; penEnd</span></span>
+<span id="cb6-316"><a href="#cb6-316" aria-hidden="true" tabindex="-1"></a>    <span class="kw">let</span> ev <span class="op">=</span> <span class="fu">wpVec</span>(<span class="st">"ev"</span><span class="op">,</span> tEnd)<span class="op">;</span></span>
+<span id="cb6-317"><a href="#cb6-317" aria-hidden="true" tabindex="-1"></a>    <span class="kw">let</span> pen <span class="op">=</span> s <span class="op">===</span> <span class="st">"ev"</span> <span class="op">?</span> <span class="kw">null</span> <span class="op">:</span> <span class="fu">wpVec</span>(s<span class="op">,</span> tEnd)<span class="op">;</span></span>
+<span id="cb6-318"><a href="#cb6-318" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (<span class="kw">let</span> t <span class="op">=</span> tEnd <span class="op">+</span> <span class="dv">1</span><span class="op">;</span> t <span class="op">&lt;=</span> t0<span class="op">;</span> t<span class="op">++</span>) {</span>
+<span id="cb6-319"><a href="#cb6-319" aria-hidden="true" tabindex="-1"></a>      <span class="kw">const</span> nextEv <span class="op">=</span> <span class="fu">step</span>(<span class="st">"ev"</span><span class="op">,</span> policy<span class="op">,</span> ev<span class="op">,</span> ev<span class="op">,</span> ev)<span class="op">;</span></span>
+<span id="cb6-320"><a href="#cb6-320" aria-hidden="true" tabindex="-1"></a>      <span class="kw">let</span> nextPen <span class="op">=</span> <span class="kw">null</span><span class="op">;</span></span>
+<span id="cb6-321"><a href="#cb6-321" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (pen <span class="op">&amp;&amp;</span> t <span class="op">&gt;</span> penEnd) {</span>
+<span id="cb6-322"><a href="#cb6-322" aria-hidden="true" tabindex="-1"></a>        <span class="kw">const</span> cont <span class="op">=</span> t <span class="op">-</span> <span class="dv">1</span> <span class="op">&gt;</span> penEnd <span class="op">?</span> pen <span class="op">:</span> ev<span class="op">;</span></span>
+<span id="cb6-323"><a href="#cb6-323" aria-hidden="true" tabindex="-1"></a>        nextPen <span class="op">=</span> <span class="fu">step</span>(s<span class="op">,</span> policy<span class="op">,</span> cont<span class="op">,</span> s <span class="op">===</span> <span class="st">"pp"</span> <span class="op">?</span> ev <span class="op">:</span> cont<span class="op">,</span> s <span class="op">===</span> <span class="st">"pk"</span> <span class="op">?</span> ev <span class="op">:</span> cont)<span class="op">;</span></span>
+<span id="cb6-324"><a href="#cb6-324" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb6-325"><a href="#cb6-325" aria-hidden="true" tabindex="-1"></a>      ev <span class="op">=</span> nextEv<span class="op">;</span></span>
+<span id="cb6-326"><a href="#cb6-326" aria-hidden="true" tabindex="-1"></a>      pen <span class="op">=</span> nextPen <span class="op">??</span> pen<span class="op">;</span></span>
+<span id="cb6-327"><a href="#cb6-327" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb6-328"><a href="#cb6-328" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> s <span class="op">===</span> <span class="st">"ev"</span> <span class="op">?</span> ev <span class="op">:</span> pen<span class="op">;</span></span>
+<span id="cb6-329"><a href="#cb6-329" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb6-330"><a href="#cb6-330" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-331"><a href="#cb6-331" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> rowTimes <span class="op">=</span> []<span class="op">;</span></span>
+<span id="cb6-332"><a href="#cb6-332" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (<span class="kw">let</span> m <span class="op">=</span> <span class="dv">20</span><span class="op">;</span> m <span class="op">&gt;=</span> <span class="dv">1</span><span class="op">;</span> m<span class="op">--</span>) rowTimes<span class="op">.</span><span class="fu">push</span>(m <span class="op">*</span> <span class="dv">60</span>)<span class="op">;</span></span>
+<span id="cb6-333"><a href="#cb6-333" aria-hidden="true" tabindex="-1"></a>  rowTimes<span class="op">.</span><span class="fu">push</span>(<span class="dv">30</span>)<span class="op">;</span></span>
+<span id="cb6-334"><a href="#cb6-334" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> deficits <span class="op">=</span> [<span class="dv">1</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">3</span><span class="op">,</span> <span class="dv">4</span>]<span class="op">;</span></span>
+<span id="cb6-335"><a href="#cb6-335" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-336"><a href="#cb6-336" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> rows <span class="op">=</span> rowTimes<span class="op">.</span><span class="fu">map</span>((t0) <span class="kw">=&gt;</span> {</span>
+<span id="cb6-337"><a href="#cb6-337" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> L <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(<span class="dv">60</span><span class="op">,</span> t0)<span class="op">;</span></span>
+<span id="cb6-338"><a href="#cb6-338" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> vp <span class="op">=</span> <span class="fu">windowValue</span>(strength<span class="op">,</span> t0<span class="op">,</span> penLeft<span class="op">,</span> <span class="st">"pull"</span><span class="op">,</span> L)<span class="op">;</span></span>
+<span id="cb6-339"><a href="#cb6-339" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> vs <span class="op">=</span> <span class="fu">windowValue</span>(strength<span class="op">,</span> t0<span class="op">,</span> penLeft<span class="op">,</span> <span class="st">"stay"</span><span class="op">,</span> L)<span class="op">;</span></span>
+<span id="cb6-340"><a href="#cb6-340" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {</span>
+<span id="cb6-341"><a href="#cb6-341" aria-hidden="true" tabindex="-1"></a>      t0<span class="op">,</span> L<span class="op">,</span></span>
+<span id="cb6-342"><a href="#cb6-342" aria-hidden="true" tabindex="-1"></a>      <span class="dt">cells</span><span class="op">:</span> deficits<span class="op">.</span><span class="fu">map</span>((k) <span class="kw">=&gt;</span> {</span>
+<span id="cb6-343"><a href="#cb6-343" aria-hidden="true" tabindex="-1"></a>        <span class="kw">const</span> i <span class="op">=</span> D <span class="op">-</span> k<span class="op">;</span></span>
+<span id="cb6-344"><a href="#cb6-344" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> {<span class="dt">pull</span><span class="op">:</span> vp[i]<span class="op">,</span> <span class="dt">stay</span><span class="op">:</span> vs[i]<span class="op">,</span> <span class="dt">delta</span><span class="op">:</span> vp[i] <span class="op">-</span> vs[i]}<span class="op">;</span></span>
+<span id="cb6-345"><a href="#cb6-345" aria-hidden="true" tabindex="-1"></a>      })</span>
+<span id="cb6-346"><a href="#cb6-346" aria-hidden="true" tabindex="-1"></a>    }<span class="op">;</span></span>
+<span id="cb6-347"><a href="#cb6-347" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb6-348"><a href="#cb6-348" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-349"><a href="#cb6-349" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Exact switch point: pulling for one second beats keeping the goalie in</span></span>
+<span id="cb6-350"><a href="#cb6-350" aria-hidden="true" tabindex="-1"></a>  <span class="co">// when the extra goals for are worth more than the extra goals against,</span></span>
+<span id="cb6-351"><a href="#cb6-351" aria-hidden="true" tabindex="-1"></a>  <span class="co">// judged by the win probability gaps between neighboring scores.</span></span>
+<span id="cb6-352"><a href="#cb6-352" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> [sf<span class="op">,</span> sa] <span class="op">=</span> <span class="fu">perSec</span>(strength<span class="op">,</span> <span class="kw">false</span>)<span class="op">;</span></span>
+<span id="cb6-353"><a href="#cb6-353" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> [pf<span class="op">,</span> pa] <span class="op">=</span> <span class="fu">perSec</span>(strength<span class="op">,</span> <span class="kw">true</span>)<span class="op">;</span></span>
+<span id="cb6-354"><a href="#cb6-354" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> gain <span class="op">=</span> (k<span class="op">,</span> t) <span class="kw">=&gt;</span> {</span>
+<span id="cb6-355"><a href="#cb6-355" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> here <span class="op">=</span> <span class="fu">W</span>(strength<span class="op">,</span> <span class="op">-</span>k<span class="op">,</span> t)<span class="op">;</span></span>
+<span id="cb6-356"><a href="#cb6-356" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (pf <span class="op">-</span> sf) <span class="op">*</span> (<span class="fu">W</span>(<span class="fu">afterFor</span>(strength)<span class="op">,</span> <span class="op">-</span>k <span class="op">+</span> <span class="dv">1</span><span class="op">,</span> t) <span class="op">-</span> here)</span>
+<span id="cb6-357"><a href="#cb6-357" aria-hidden="true" tabindex="-1"></a>         <span class="op">-</span> (pa <span class="op">-</span> sa) <span class="op">*</span> (here <span class="op">-</span> <span class="fu">W</span>(<span class="fu">afterAgainst</span>(strength)<span class="op">,</span> <span class="op">-</span>k <span class="op">-</span> <span class="dv">1</span><span class="op">,</span> t))<span class="op">;</span></span>
+<span id="cb6-358"><a href="#cb6-358" aria-hidden="true" tabindex="-1"></a>  }<span class="op">;</span></span>
+<span id="cb6-359"><a href="#cb6-359" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> pullAt <span class="op">=</span> deficits<span class="op">.</span><span class="fu">map</span>((k) <span class="kw">=&gt;</span> {</span>
+<span id="cb6-360"><a href="#cb6-360" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="fu">gain</span>(k<span class="op">,</span> <span class="dv">1</span>) <span class="op">&lt;=</span> <span class="dv">0</span>) <span class="cf">return</span> <span class="kw">null</span><span class="op">;</span></span>
+<span id="cb6-361"><a href="#cb6-361" aria-hidden="true" tabindex="-1"></a>    <span class="kw">let</span> t <span class="op">=</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb6-362"><a href="#cb6-362" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> (t <span class="op">&lt;</span> <span class="dv">1200</span> <span class="op">&amp;&amp;</span> <span class="fu">gain</span>(k<span class="op">,</span> t <span class="op">+</span> <span class="dv">1</span>) <span class="op">&gt;</span> <span class="dv">0</span>) t<span class="op">++;</span></span>
+<span id="cb6-363"><a href="#cb6-363" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> t<span class="op">;</span></span>
+<span id="cb6-364"><a href="#cb6-364" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb6-365"><a href="#cb6-365" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-366"><a href="#cb6-366" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> {rows<span class="op">,</span> deficits<span class="op">,</span> pullAt<span class="op">,</span> <span class="dt">pOT</span><span class="op">:</span> otP}<span class="op">;</span></span>
+<span id="cb6-367"><a href="#cb6-367" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-6-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-6-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-6-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-6-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-6-5" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-6-6" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-6-7" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div>
+<div id="ojs-cell-6-8" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<style>
+.pull-cards { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0.5rem 0 1rem; }
+.pull-card { border: 1px solid #dee2e6; border-radius: 0.4rem; padding: 0.5rem 0.9rem; min-width: 11rem; }
+.pull-card-head { font-weight: 700; }
+.pull-table-wrap { max-width: 42rem; }
+.pull-table th, .pull-table td { text-align: center; font-variant-numeric: tabular-nums; }
+.pull-table td { color: #212529; }
+.pull-tag { font-size: 0.7em; font-weight: 700; margin-left: 0.35em; text-transform: uppercase; letter-spacing: 0.03em; }
+.pull-legend { font-size: 0.85em; color: #6c757d; }
+</style>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiBnZiA9IElucHV0cy5yYW5nZShbMS41LCA0LjBdLCB7dmFsdWU6ICtiYXNlUmF0ZS50b0ZpeGVkKDIpLCBzdGVwOiAwLjAxLCBsYWJlbDogXCJUZWFtIDV2NSBnb2FscyBmb3IgcGVyIDYwXCJ9KVxudmlld29mIGdhID0gSW5wdXRzLnJhbmdlKFsxLjUsIDQuMF0sIHt2YWx1ZTogK2Jhc2VSYXRlLnRvRml4ZWQoMiksIHN0ZXA6IDAuMDEsIGxhYmVsOiBcIlRlYW0gNXY1IGdvYWxzIGFnYWluc3QgcGVyIDYwXCJ9KVxudmlld29mIHN0cmVuZ3RoID0gSW5wdXRzLnJhZGlvKFxuICBuZXcgTWFwKFtcbiAgICBbXCI1djVcIiwgXCJldlwiXSxcbiAgICBbXCJPbiB0aGUgcG93ZXIgcGxheSAoNXY0KVwiLCBcInBwXCJdLFxuICAgIFtcIlNob3J0aGFuZGVkICg0djUpXCIsIFwicGtcIl0sXG4gICAgW1wiNHY0XCIsIFwiNDRcIl1cbiAgXSksXG4gIHt2YWx1ZTogXCJldlwiLCBsYWJlbDogXCJUcmFpbGluZyB0ZWFtJ3Mgc3RyZW5ndGggc3RhdGVcIn1cbilcbnZpZXdvZiBwZW5MZWZ0ID0gSW5wdXRzLnJhbmdlKFs1LCAxMjBdLCB7dmFsdWU6IDEyMCwgc3RlcDogNSwgbGFiZWw6IFwiUGVuYWx0eSB0aW1lIGxlZnQgKHNlYylcIn0pXG52aWV3b2YgZGlzcGxheSA9IElucHV0cy5yYWRpbyhcbiAgbmV3IE1hcChbXG4gICAgW1wiV2luICUgZ2FpbmVkIGJ5IHB1bGxpbmcgbm93IHZzLiB3YWl0aW5nIGEgbWludXRlXCIsIFwiZGVsdGFcIl0sXG4gICAgW1wiV2luICUgaWYgdGhlIGdvYWxpZSBpcyBwdWxsZWQgbm93XCIsIFwicHVsbFwiXSxcbiAgICBbXCJXaW4gJSBpZiB0aGUgdGVhbSB3YWl0cyBhIG1pbnV0ZVwiLCBcInN0YXlcIl1cbiAgXSksXG4gIHt2YWx1ZTogXCJkZWx0YVwiLCBsYWJlbDogXCJTaG93XCJ9XG4pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTIiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJwZW5Ob3RlID0gc3RyZW5ndGggPT09IFwiZXZcIlxuICA/IG1kYCpQZW5hbHR5IHRpbWUgbGVmdCBvbmx5IGFwcGxpZXMgdG8gdGhlIHNwZWNpYWwgdGVhbXMgc3RhdGVzLipgXG4gIDogbWRgKlRoZSBjYXJkcyBhc3N1bWUgdGhlIHBlbmFsdHkgaXMgaW4gZWZmZWN0IGF0IHRoYXQgbW9tZW50LiBJbiB0aGUgdGFibGUsIHRoZSBwZW5hbHR5IHN0YXJ0cyB3aXRoICR7Zm10Q2xvY2socGVuTGVmdCl9IGxlZnQgb24gaXQgYXQgZWFjaCByb3cncyB0aW1lIGFuZCB0aGVuIHRoZSBnYW1lIHJldHVybnMgdG8gNXY1LipgXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJzdW1tYXJ5ID0ge1xuICBjb25zdCBjYXJkcyA9IG1vZGVsLmRlZmljaXRzLm1hcCgoaywgaikgPT4ge1xuICAgIGNvbnN0IHQgPSBtb2RlbC5wdWxsQXRbal07XG4gICAgY29uc3QgdGV4dCA9IHQgPT09IG51bGwgPyBcIm5ldmVyIHdpdGhpbiByZWd1bGF0aW9uXCJcbiAgICAgIDogdCA+PSAxMjAwID8gXCJhdCBhbnkgcG9pbnQgaW4gdGhlIHRoaXJkXCJcbiAgICAgIDogYHdpdGggJHtmbXRDbG9jayh0KX0gb3IgbGVzcyBsZWZ0YDtcbiAgICByZXR1cm4gZWwoXCJkaXZcIiwge2NsYXNzOiBcInB1bGwtY2FyZFwifSxcbiAgICAgIGVsKFwiZGl2XCIsIHtjbGFzczogXCJwdWxsLWNhcmQtaGVhZFwifSwgYERvd24gJHtrfWApLFxuICAgICAgZWwoXCJkaXZcIiwge30sIGBQdWxsICR7dGV4dH1gKSk7XG4gIH0pO1xuICByZXR1cm4gZWwoXCJkaXZcIiwge2NsYXNzOiBcInB1bGwtY2FyZHNcIn0sIGNhcmRzKTtcbn1cbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InRhYmxlID0ge1xuICBjb25zdCBwY3QgPSAoeCkgPT4gKDEwMCAqIHgpLnRvRml4ZWQoMSkgKyBcIiVcIjtcbiAgY29uc3QgcHAgPSAoeCkgPT4gKHggPj0gMCA/IFwiK1wiIDogXCLiiJJcIikgKyBNYXRoLmFicygxMDAgKiB4KS50b0ZpeGVkKE1hdGguYWJzKHgpIDwgMC4wMDEgPyAyIDogMSk7XG4gIGNvbnN0IGNhcCA9IDAuMDQ7XG4gIGNvbnN0IGhlYWQgPSBlbChcInRyXCIsIHt9LCBlbChcInRoXCIsIHt9LCBcIlRpbWUgbGVmdFwiKSwgbW9kZWwuZGVmaWNpdHMubWFwKChrKSA9PiBlbChcInRoXCIsIHt9LCBgRG93biAke2t9YCkpKTtcbiAgY29uc3QgYm9keSA9IG1vZGVsLnJvd3MubWFwKChyKSA9PiBlbChcInRyXCIsIHt9LFxuICAgIGVsKFwidGhcIiwge3Njb3BlOiBcInJvd1wifSwgZm10Q2xvY2soci50MCkpLFxuICAgIHIuY2VsbHMubWFwKChjKSA9PiB7XG4gICAgICBjb25zdCBhID0gKE1hdGgubWluKDEsIE1hdGguYWJzKGMuZGVsdGEpIC8gY2FwKSAqIDAuNzUgKyAwLjA4KS50b0ZpeGVkKDMpO1xuICAgICAgY29uc3QgYmcgPSBjLmRlbHRhID4gMCA/IGByZ2JhKDEyMCwgMTk0LCAxNzMsICR7YX0pYCA6IGByZ2JhKDI0MywgMTUwLCAxNTQsICR7YX0pYDtcbiAgICAgIGNvbnN0IHZhbCA9IGRpc3BsYXkgPT09IFwiZGVsdGFcIiA/IHBwKGMuZGVsdGEpIDogZGlzcGxheSA9PT0gXCJwdWxsXCIgPyBwY3QoYy5wdWxsKSA6IHBjdChjLnN0YXkpO1xuICAgICAgcmV0dXJuIGVsKFwidGRcIiwge3N0eWxlOiBgYmFja2dyb3VuZDoke2JnfWAsIHRpdGxlOiBgUHVsbCBub3c6ICR7cGN0KGMucHVsbCl9IHwgV2FpdCAke3IudDAgPj0gNjAgPyBcImEgbWludXRlXCIgOiByLnQwICsgXCIgc2VjXCJ9OiAke3BjdChjLnN0YXkpfWB9LFxuICAgICAgICB2YWwsIGMuZGVsdGEgPiAwID8gZWwoXCJzcGFuXCIsIHtjbGFzczogXCJwdWxsLXRhZ1wifSwgXCJwdWxsXCIpIDogbnVsbCk7XG4gICAgfSkpKTtcbiAgY29uc3QgdW5pdCA9IGRpc3BsYXkgPT09IFwiZGVsdGFcIlxuICAgID8gXCJDaGFuZ2UgaW4gd2luIHByb2JhYmlsaXR5IChwZXJjZW50YWdlIHBvaW50cykgZnJvbSBwdWxsaW5nIG5vdyBpbnN0ZWFkIG9mIHdhaXRpbmcgYSBtaW51dGUuXCJcbiAgICA6IFwiV2luIHByb2JhYmlsaXR5LlwiO1xuICByZXR1cm4gZWwoXCJkaXZcIiwge2NsYXNzOiBcInB1bGwtdGFibGUtd3JhcFwifSxcbiAgICBlbChcInRhYmxlXCIsIHtjbGFzczogXCJ0YWJsZSB0YWJsZS1zbSBwdWxsLXRhYmxlXCJ9LCBlbChcInRoZWFkXCIsIHt9LCBoZWFkKSwgZWwoXCJ0Ym9keVwiLCB7fSwgYm9keSkpLFxuICAgIGVsKFwiZGl2XCIsIHtjbGFzczogXCJwdWxsLWxlZ2VuZFwifSxcbiAgICAgIGAke3VuaXR9IEdyZWVuOiBwdWxsaW5nIG5vdyBpcyBiZXR0ZXIuIFJlZDogd2FpdC4gSG92ZXIgb3ZlciBhIGNlbGwgdG8gc2VlIGJvdGggd2luIHByb2JhYmlsaXRpZXMuIE92ZXJ0aW1lIHdpbiBjaGFuY2UgZm9yIHRoaXMgdGVhbTogJHtwY3QobW9kZWwucE9UKX0uYCkpO1xufVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC01IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidmlld29mIHJhdGVzID0gcmF0ZUVkaXRvcihkZWZhdWx0UmF0ZXMpXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTYiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJcbm1vZGVsRGF0YSA9IEZpbGVBdHRhY2htZW50KFwiZ29hbGllX3B1bGxfbW9kZWwuanNvblwiKS5qc29uKClcblxuYmFzZVJhdGUgPSBtb2RlbERhdGEubGVhZ3VlXzV2NV9nZjYwXG5cbmRlZmF1bHRSYXRlcyA9IHtcbiAgY29uc3QgciA9IG1vZGVsRGF0YS5yYXRlcztcbiAgY29uc3Qgcm93ID0gKHMsIGxhYmVsLCBwdWxsZWRMYWJlbCkgPT4gKHtcbiAgICBsYWJlbCwgcHVsbGVkTGFiZWwsXG4gICAgc3RheUY6ICtyW3NdLmdmNjAudG9GaXhlZCgyKSwgc3RheUE6ICtyW3NdLmdhNjAudG9GaXhlZCgyKSxcbiAgICBwdWxsRjogK3JbcyArIFwiX3B1bGxlZFwiXS5nZjYwLnRvRml4ZWQoMiksIHB1bGxBOiArcltzICsgXCJfcHVsbGVkXCJdLmdhNjAudG9GaXhlZCgyKSxcbiAgICBzYW1wbGU6IGAke01hdGgucm91bmQocltzXS5taW51dGVzKS50b0xvY2FsZVN0cmluZygpfSBtaW4gaW4sICR7TWF0aC5yb3VuZChyW3MgKyBcIl9wdWxsZWRcIl0ubWludXRlcykudG9Mb2NhbGVTdHJpbmcoKX0gbWluIHB1bGxlZCAoJHtyW3MgKyBcIl9wdWxsZWRcIl0uZ2YudG9Mb2NhbGVTdHJpbmcoKX0gR0YsICR7cltzICsgXCJfcHVsbGVkXCJdLmdhLnRvTG9jYWxlU3RyaW5nKCl9IEdBKWBcbiAgfSk7XG4gIHJldHVybiB7XG4gICAgZXY6IHJvdyhcImV2XCIsIFwiNXY1XCIsIFwiNnY1XCIpLFxuICAgIHBwOiByb3coXCJwcFwiLCBcIjV2NCAocG93ZXIgcGxheSlcIiwgXCI2djRcIiksXG4gICAgcGs6IHJvdyhcInBrXCIsIFwiNHY1IChzaG9ydGhhbmRlZClcIiwgXCI1djUsIGVtcHR5IG5ldFwiKSxcbiAgICBcIjQ0XCI6IHJvdyhcIjQ0XCIsIFwiNHY0XCIsIFwiNXY0LCBlbXB0eSBuZXRcIilcbiAgfTtcbn1cblxuZnVuY3Rpb24gZWwodGFnLCBhdHRycyA9IHt9LCAuLi5jaGlsZHJlbikge1xuICBjb25zdCBuID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudCh0YWcpO1xuICBmb3IgKGNvbnN0IFtrLCB2XSBvZiBPYmplY3QuZW50cmllcyhhdHRycykpIHtcbiAgICBpZiAoayA9PT0gXCJzdHlsZVwiKSBuLnN0eWxlLmNzc1RleHQgPSB2O1xuICAgIGVsc2Ugbi5zZXRBdHRyaWJ1dGUoaywgdik7XG4gIH1cbiAgZm9yIChjb25zdCBjIG9mIGNoaWxkcmVuLmZsYXQoKSkge1xuICAgIGlmIChjID09PSBudWxsIHx8IGMgPT09IHVuZGVmaW5lZCB8fCBjID09PSBmYWxzZSkgY29udGludWU7XG4gICAgbi5hcHBlbmQoYyBpbnN0YW5jZW9mIE5vZGUgPyBjIDogU3RyaW5nKGMpKTtcbiAgfVxuICByZXR1cm4gbjtcbn1cblxuZnVuY3Rpb24gcmF0ZUVkaXRvcihkZWZhdWx0cykge1xuICBjb25zdCBrZXlzID0gW1wic3RheUZcIiwgXCJzdGF5QVwiLCBcInB1bGxGXCIsIFwicHVsbEFcIl07XG4gIGNvbnN0IGNsb25lID0gKCkgPT4gSlNPTi5wYXJzZShKU09OLnN0cmluZ2lmeShkZWZhdWx0cykpO1xuICBsZXQgdmFsdWUgPSBjbG9uZSgpO1xuICBjb25zdCBmb3JtID0gZWwoXCJkaXZcIik7XG4gIGNvbnN0IG5vdGlmeSA9ICgpID0+IGZvcm0uZGlzcGF0Y2hFdmVudChuZXcgRXZlbnQoXCJpbnB1dFwiLCB7YnViYmxlczogdHJ1ZX0pKTtcbiAgY29uc3QgaW5wdXRzID0gW107XG4gIGNvbnN0IHJvd3MgPSBbXCJldlwiLCBcInBwXCIsIFwicGtcIiwgXCI0NFwiXS5tYXAoKHMpID0+IFtzLCBkZWZhdWx0c1tzXV0pLm1hcCgoW3MsIHJvd10pID0+IHtcbiAgICBjb25zdCBjZWxscyA9IGtleXMubWFwKChrKSA9PiB7XG4gICAgICBjb25zdCBpbnAgPSBlbChcImlucHV0XCIsIHt0eXBlOiBcIm51bWJlclwiLCBtaW46IFwiMFwiLCBzdGVwOiBcIjAuMVwiLFxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGNsYXNzOiBcImZvcm0tY29udHJvbCBmb3JtLWNvbnRyb2wtc21cIiwgc3R5bGU6IFwid2lkdGg6NS41ZW1cIn0pO1xuICAgICAgaW5wLnZhbHVlID0gcm93W2tdO1xuICAgICAgaW5wLm9uaW5wdXQgPSAoKSA9PiB7XG4gICAgICAgIGNvbnN0IHggPSBwYXJzZUZsb2F0KGlucC52YWx1ZSk7XG4gICAgICAgIGlmIChOdW1iZXIuaXNGaW5pdGUoeCkgJiYgeCA+PSAwKSB7XG4gICAgICAgICAgdmFsdWUgPSB7Li4udmFsdWUsIFtzXTogey4uLnZhbHVlW3NdLCBba106IHh9fTtcbiAgICAgICAgICBub3RpZnkoKTtcbiAgICAgICAgfVxuICAgICAgfTtcbiAgICAgIGlucHV0cy5wdXNoKFtzLCBrLCBpbnBdKTtcbiAgICAgIHJldHVybiBlbChcInRkXCIsIHt9LCBpbnApO1xuICAgIH0pO1xuICAgIHJldHVybiBlbChcInRyXCIsIHt9LFxuICAgICAgZWwoXCJ0aFwiLCB7c2NvcGU6IFwicm93XCJ9LCByb3cubGFiZWwpLCBjZWxsc1swXSwgY2VsbHNbMV0sXG4gICAgICBlbChcInRkXCIsIHt9LCByb3cucHVsbGVkTGFiZWwpLCBjZWxsc1syXSwgY2VsbHNbM10sXG4gICAgICBlbChcInRkXCIsIHtjbGFzczogXCJyYXRlLXNhbXBsZVwifSwgcm93LnNhbXBsZSkpO1xuICB9KTtcbiAgY29uc3QgaGVhZGVycyA9IFtcIlRyYWlsaW5nIHRlYW0gYXRcIiwgXCJHb2FsaWUgaW46IEdGLzYwXCIsIFwiR29hbGllIGluOiBHQS82MFwiLFxuICAgICAgICAgICAgICAgICAgIFwiR29hbGllIHB1bGxlZCBwbGF5cyBhdFwiLCBcIlB1bGxlZDogR0YvNjBcIiwgXCJQdWxsZWQ6IEdBLzYwXCIsIFwiU2FtcGxlXCJdO1xuICBjb25zdCByZXNldCA9IGVsKFwiYnV0dG9uXCIsIHt0eXBlOiBcImJ1dHRvblwiLCBjbGFzczogXCJidG4gYnRuLXNtIGJ0bi1vdXRsaW5lLXNlY29uZGFyeVwifSwgXCJSZXNldCB0byBkZWZhdWx0c1wiKTtcbiAgZm9ybS5hcHBlbmQoXG4gICAgZWwoXCJkaXZcIiwge2NsYXNzOiBcInRhYmxlLXJlc3BvbnNpdmVcIn0sXG4gICAgICBlbChcInRhYmxlXCIsIHtjbGFzczogXCJ0YWJsZSB0YWJsZS1zbSBhbGlnbi1taWRkbGVcIiwgc3R5bGU6IFwid2lkdGg6YXV0b1wifSxcbiAgICAgICAgZWwoXCJ0aGVhZFwiLCB7fSwgZWwoXCJ0clwiLCB7fSwgaGVhZGVycy5tYXAoKGgpID0+IGVsKFwidGhcIiwge30sIGgpKSkpLFxuICAgICAgICBlbChcInRib2R5XCIsIHt9LCByb3dzKSkpLFxuICAgIHJlc2V0KTtcbiAgcmVzZXQub25jbGljayA9ICgpID0+IHtcbiAgICB2YWx1ZSA9IGNsb25lKCk7XG4gICAgZm9yIChjb25zdCBbcywgaywgaW5wXSBvZiBpbnB1dHMpIGlucC52YWx1ZSA9IHZhbHVlW3NdW2tdO1xuICAgIG5vdGlmeSgpO1xuICB9O1xuICBPYmplY3QuZGVmaW5lUHJvcGVydHkoZm9ybSwgXCJ2YWx1ZVwiLCB7Z2V0OiAoKSA9PiB2YWx1ZSwgc2V0OiAodikgPT4geyB2YWx1ZSA9IHY7IH19KTtcbiAgcmV0dXJuIGZvcm07XG59XG5cbmZtdENsb2NrID0gKHNlYykgPT4gYCR7TWF0aC5mbG9vcihzZWMgLyA2MCl9OiR7U3RyaW5nKE1hdGgucm91bmQoc2VjICUgNjApKS5wYWRTdGFydCgyLCBcIjBcIil9YFxuXG4vLyAtLS0tIFdpbiBwcm9iYWJpbGl0eSAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tXG4vLyBMb2dpdCBncmlkIGZyb20gdGhlIHBsYXktYnktcGxheSBtb2RlbCBmb3IgYSBsZWFndWUgYXZlcmFnZSB0ZWFtIGFnYWluc3QgYVxuLy8gbGVhZ3VlIGF2ZXJhZ2Ugb3Bwb25lbnQsIHBsdXMgdGVybXMgdGhhdCBzaGlmdCBpdCBmb3IgdGVhbSBxdWFsaXR5LlxuXG53cE1vZGVsID0ge1xuICBjb25zdCBnID0gbW9kZWxEYXRhLndwLCBxID0gZy5xdWFsaXR5O1xuICBjb25zdCBkR0YgPSBnZiAtIGJhc2VSYXRlLCBkR0EgPSBnYSAtIGJhc2VSYXRlOyAgIC8vIG9wcG9uZW50IGlzIGxlYWd1ZSBhdmVyYWdlXG4gIGNvbnN0IG90UCA9IDEgLyAoMSArIE1hdGguZXhwKC0oZy5vdC5pbnRlcmNlcHQgKyBnLm90LmRnZiAqIGRHRiArIGcub3QuZGdhICogZEdBKSkpO1xuICBjb25zdCBncmlkTG9naXQgPSAocywgZCwgcmVtKSA9PiB7XG4gICAgY29uc3QgYXJyID0gZy5sb2dpdFtzXVtTdHJpbmcoZCldO1xuICAgIGNvbnN0IHggPSBNYXRoLm1pbihyZW0sIDEyMDApIC8gZy5zdGVwO1xuICAgIGNvbnN0IGkgPSBNYXRoLm1pbihhcnIubGVuZ3RoIC0gMiwgTWF0aC5mbG9vcih4KSk7XG4gICAgY29uc3QgZiA9IHggLSBpO1xuICAgIHJldHVybiBhcnJbaV0gKiAoMSAtIGYpICsgYXJyW2kgKyAxXSAqIGY7XG4gIH07XG4gIGNvbnN0IFcgPSAocywgZCwgcmVtKSA9PiB7XG4gICAgaWYgKHJlbSA8PSAwKSByZXR1cm4gZCA+IDAgPyAxIDogZCA8IDAgPyAwIDogb3RQO1xuICAgIGxldCBsZztcbiAgICBpZiAoZCA8IGcuZF9taW4gfHwgZCA+IGcuZF9tYXgpIHtcbiAgICAgIC8vIEJleW9uZCB0aGUgZml0dGVkIHJhbmdlLCBjb250aW51ZSB0aGUgdHJlbmQgZnJvbSB0aGUgbGFzdCB0d28gc2NvcmVzLlxuICAgICAgY29uc3QgZWRnZSA9IGQgPCBnLmRfbWluID8gZy5kX21pbiA6IGcuZF9tYXgsIGlubmVyID0gZCA8IGcuZF9taW4gPyBlZGdlICsgMSA6IGVkZ2UgLSAxO1xuICAgICAgY29uc3QgYSA9IGdyaWRMb2dpdChzLCBlZGdlLCByZW0pLCBiID0gZ3JpZExvZ2l0KHMsIGlubmVyLCByZW0pO1xuICAgICAgbGcgPSBhICsgTWF0aC5hYnMoZCAtIGVkZ2UpICogKGEgLSBiKTtcbiAgICB9IGVsc2Uge1xuICAgICAgbGcgPSBncmlkTG9naXQocywgZCwgcmVtKTtcbiAgICB9XG4gICAgY29uc3Qgcm0gPSByZW0gLyA2MDtcbiAgICBsZyArPSAocS5kZ2YgKyBxLmRnZl9yZW1fbWluICogcm0pICogZEdGICsgKHEuZGdhICsgcS5kZ2FfcmVtX21pbiAqIHJtKSAqIGRHQTtcbiAgICByZXR1cm4gMSAvICgxICsgTWF0aC5leHAoLWxnKSk7XG4gIH07XG4gIHJldHVybiB7Vywgb3RQfTtcbn1cblxuLy8gLS0tLSBEZWNpc2lvbiAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tXG4vLyBTY29yZSBkaWZmZXJlbnRpYWwgZCAodHJhaWxpbmcgdGVhbSBtaW51cyBvcHBvbmVudCkgcnVucyBmcm9tIC1EIHRvICtELlxuXG5tb2RlbCA9IHtcbiAgY29uc3QgRCA9IDYsIE5XID0gMiAqIEQgKyAxO1xuICBjb25zdCB7Vywgb3RQfSA9IHdwTW9kZWw7XG4gIGNvbnN0IG9mZk11bHQgPSBnZiAvIGJhc2VSYXRlLCBkZWZNdWx0ID0gZ2EgLyBiYXNlUmF0ZTtcbiAgY29uc3QgcGVyU2VjID0gKHMsIHB1bGxlZCkgPT4ge1xuICAgIGNvbnN0IHIgPSByYXRlc1tzXTtcbiAgICByZXR1cm4gcHVsbGVkXG4gICAgICA/IFtyLnB1bGxGICogb2ZmTXVsdCAvIDM2MDAsIHIucHVsbEEgKiBkZWZNdWx0IC8gMzYwMF1cbiAgICAgIDogW3Iuc3RheUYgKiBvZmZNdWx0IC8gMzYwMCwgci5zdGF5QSAqIGRlZk11bHQgLyAzNjAwXTtcbiAgfTtcbiAgY29uc3QgYWZ0ZXJGb3IgPSAocykgPT4gKHMgPT09IFwicHBcIiA/IFwiZXZcIiA6IHMpOyAgICAgIC8vIGEgUFAgZ29hbCBlbmRzIG91ciBwb3dlciBwbGF5XG4gIGNvbnN0IGFmdGVyQWdhaW5zdCA9IChzKSA9PiAocyA9PT0gXCJwa1wiID8gXCJldlwiIDogcyk7ICAvLyB0aGVpciBQUCBnb2FsIGVuZHMgaXRcblxuICAvLyBPbmUgc2Vjb25kIG9mIHBsYXkgd2l0aCB0aGUgY2hvaWNlIGZpeGVkOiBcInB1bGxcIiAoZ29hbGllIG91dCB3aGlsZVxuICAvLyB0cmFpbGluZykgb3IgXCJzdGF5XCIuIGNvbnQgLyBvbkZvciAvIG9uQWdhaW5zdCBhcmUgbmV4dC1zZWNvbmQgdmFsdWVzLlxuICBmdW5jdGlvbiBzdGVwKHMsIHBvbGljeSwgY29udCwgb25Gb3IsIG9uQWdhaW5zdCkge1xuICAgIGNvbnN0IFtzZiwgc2FdID0gcGVyU2VjKHMsIGZhbHNlKTtcbiAgICBjb25zdCBbcGYsIHBhXSA9IHBlclNlYyhzLCB0cnVlKTtcbiAgICBjb25zdCB2ID0gbmV3IEZsb2F0NjRBcnJheShOVyk7XG4gICAgZm9yIChsZXQgaSA9IDA7IGkgPCBOVzsgaSsrKSB7XG4gICAgICBjb25zdCBwdWxsZWQgPSBwb2xpY3kgPT09IFwicHVsbFwiICYmIGkgPCBEO1xuICAgICAgY29uc3QgZiA9IHB1bGxlZCA/IHBmIDogc2YsIGEgPSBwdWxsZWQgPyBwYSA6IHNhO1xuICAgICAgdltpXSA9IGYgKiBvbkZvcltNYXRoLm1pbihOVyAtIDEsIGkgKyAxKV0gKyBhICogb25BZ2FpbnN0W01hdGgubWF4KDAsIGkgLSAxKV0gKyAoMSAtIGYgLSBhKSAqIGNvbnRbaV07XG4gICAgfVxuICAgIHJldHVybiB2O1xuICB9XG4gIGNvbnN0IHdwVmVjID0gKHMsIHJlbSkgPT4gRmxvYXQ2NEFycmF5LmZyb20oe2xlbmd0aDogTld9LCAoXywgaSkgPT4gVyhzLCBpIC0gRCwgcmVtKSk7XG5cbiAgLy8gV2luIHByb2JhYmlsaXRpZXMgd2l0aCB0MCBzZWNvbmRzIGxlZnQgd2hlbiB0aGUgY2hvaWNlIGZvciB0aGUgbmV4dCBMXG4gIC8vIHNlY29uZHMgaXMgZml4ZWQsIGFmdGVyIHdoaWNoIHRoZSB0ZWFtJ3MgY2hhbmNlcyBhcmUgcmVhZCBvZmYgdGhlIHdpblxuICAvLyBwcm9iYWJpbGl0eSBtb2RlbC4gQSBwZW5hbHR5IG9mIFAgc2Vjb25kcyBzdGFydHMgYXQgdDAgZm9yIHNwZWNpYWwgdGVhbXMuXG4gIGZ1bmN0aW9uIHdpbmRvd1ZhbHVlKHMsIHQwLCBQLCBwb2xpY3ksIEwpIHtcbiAgICBjb25zdCB0RW5kID0gdDAgLSBMO1xuICAgIGNvbnN0IHBlbkVuZCA9IHQwIC0gUDsgICAgICAgICAgICAgIC8vIHRoZSBwZW5hbHR5IGlzIGluIGVmZmVjdCB3aGlsZSB0ID4gcGVuRW5kXG4gICAgbGV0IGV2ID0gd3BWZWMoXCJldlwiLCB0RW5kKTtcbiAgICBsZXQgcGVuID0gcyA9PT0gXCJldlwiID8gbnVsbCA6IHdwVmVjKHMsIHRFbmQpO1xuICAgIGZvciAobGV0IHQgPSB0RW5kICsgMTsgdCA8PSB0MDsgdCsrKSB7XG4gICAgICBjb25zdCBuZXh0RXYgPSBzdGVwKFwiZXZcIiwgcG9saWN5LCBldiwgZXYsIGV2KTtcbiAgICAgIGxldCBuZXh0UGVuID0gbnVsbDtcbiAgICAgIGlmIChwZW4gJiYgdCA+IHBlbkVuZCkge1xuICAgICAgICBjb25zdCBjb250ID0gdCAtIDEgPiBwZW5FbmQgPyBwZW4gOiBldjtcbiAgICAgICAgbmV4dFBlbiA9IHN0ZXAocywgcG9saWN5LCBjb250LCBzID09PSBcInBwXCIgPyBldiA6IGNvbnQsIHMgPT09IFwicGtcIiA/IGV2IDogY29udCk7XG4gICAgICB9XG4gICAgICBldiA9IG5leHRFdjtcbiAgICAgIHBlbiA9IG5leHRQZW4gPz8gcGVuO1xuICAgIH1cbiAgICByZXR1cm4gcyA9PT0gXCJldlwiID8gZXYgOiBwZW47XG4gIH1cblxuICBjb25zdCByb3dUaW1lcyA9IFtdO1xuICBmb3IgKGxldCBtID0gMjA7IG0gPj0gMTsgbS0tKSByb3dUaW1lcy5wdXNoKG0gKiA2MCk7XG4gIHJvd1RpbWVzLnB1c2goMzApO1xuICBjb25zdCBkZWZpY2l0cyA9IFsxLCAyLCAzLCA0XTtcblxuICBjb25zdCByb3dzID0gcm93VGltZXMubWFwKCh0MCkgPT4ge1xuICAgIGNvbnN0IEwgPSBNYXRoLm1pbig2MCwgdDApO1xuICAgIGNvbnN0IHZwID0gd2luZG93VmFsdWUoc3RyZW5ndGgsIHQwLCBwZW5MZWZ0LCBcInB1bGxcIiwgTCk7XG4gICAgY29uc3QgdnMgPSB3aW5kb3dWYWx1ZShzdHJlbmd0aCwgdDAsIHBlbkxlZnQsIFwic3RheVwiLCBMKTtcbiAgICByZXR1cm4ge1xuICAgICAgdDAsIEwsXG4gICAgICBjZWxsczogZGVmaWNpdHMubWFwKChrKSA9PiB7XG4gICAgICAgIGNvbnN0IGkgPSBEIC0gaztcbiAgICAgICAgcmV0dXJuIHtwdWxsOiB2cFtpXSwgc3RheTogdnNbaV0sIGRlbHRhOiB2cFtpXSAtIHZzW2ldfTtcbiAgICAgIH0pXG4gICAgfTtcbiAgfSk7XG5cbiAgLy8gRXhhY3Qgc3dpdGNoIHBvaW50OiBwdWxsaW5nIGZvciBvbmUgc2Vjb25kIGJlYXRzIGtlZXBpbmcgdGhlIGdvYWxpZSBpblxuICAvLyB3aGVuIHRoZSBleHRyYSBnb2FscyBmb3IgYXJlIHdvcnRoIG1vcmUgdGhhbiB0aGUgZXh0cmEgZ29hbHMgYWdhaW5zdCxcbiAgLy8ganVkZ2VkIGJ5IHRoZSB3aW4gcHJvYmFiaWxpdHkgZ2FwcyBiZXR3ZWVuIG5laWdoYm9yaW5nIHNjb3Jlcy5cbiAgY29uc3QgW3NmLCBzYV0gPSBwZXJTZWMoc3RyZW5ndGgsIGZhbHNlKTtcbiAgY29uc3QgW3BmLCBwYV0gPSBwZXJTZWMoc3RyZW5ndGgsIHRydWUpO1xuICBjb25zdCBnYWluID0gKGssIHQpID0+IHtcbiAgICBjb25zdCBoZXJlID0gVyhzdHJlbmd0aCwgLWssIHQpO1xuICAgIHJldHVybiAocGYgLSBzZikgKiAoVyhhZnRlckZvcihzdHJlbmd0aCksIC1rICsgMSwgdCkgLSBoZXJlKVxuICAgICAgICAgLSAocGEgLSBzYSkgKiAoaGVyZSAtIFcoYWZ0ZXJBZ2FpbnN0KHN0cmVuZ3RoKSwgLWsgLSAxLCB0KSk7XG4gIH07XG4gIGNvbnN0IHB1bGxBdCA9IGRlZmljaXRzLm1hcCgoaykgPT4ge1xuICAgIGlmIChnYWluKGssIDEpIDw9IDApIHJldHVybiBudWxsO1xuICAgIGxldCB0ID0gMTtcbiAgICB3aGlsZSAodCA8IDEyMDAgJiYgZ2FpbihrLCB0ICsgMSkgPiAwKSB0Kys7XG4gICAgcmV0dXJuIHQ7XG4gIH0pO1xuXG4gIHJldHVybiB7cm93cywgZGVmaWNpdHMsIHB1bGxBdCwgcE9UOiBvdFB9O1xufVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdnZicpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdnYScpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdzdHJlbmd0aCcpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdwZW5MZWZ0JykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ2Rpc3BsYXknKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgncmF0ZXMnKSJ9XX0=
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../..";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

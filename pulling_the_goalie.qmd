@@ -1,0 +1,381 @@
+---
+title: "Goalie Pull Tool"
+editor: visual
+page-layout: full
+execute:
+  echo: false
+---
+
+# Overview
+
+Pulling the goalie is one of the more fun questions in hockey analysis because it is about as close to a pure math problem as the sport gets. When a team is trailing late, a one-goal loss and a two-goal loss count exactly the same in the standings. A tie, on the other hand, gets you a point and a shot at another one in overtime. So a trailing team should be willing to give up a ton of goals against in exchange for a small bump in its own scoring rate, and the only real question is when that trade starts to pay off. The analytics community has been banging this drum for years (the [Hockey-Graphs piece from Meghan Hall](https://hockey-graphs.com/2020/05/18/the-state-of-goalie-pulling-in-the-nhl/) is a nice look at where things stood a few seasons back) and coaches have slowly crept their pull times earlier. I wanted a tool where you could plug in a team and a game situation and see the answer for yourself.
+
+Everything here is built off of NHL play-by-play data from the last three regular seasons. The tool is right below and an explainer on how it works follows it. If you just want the short version, a league average team down one should pull the goalie with about 3:45 left in the third and a team down two should pull with about 8:52 left.
+
+# The Tool
+
+```{ojs}
+viewof gf = Inputs.range([1.5, 4.0], {value: +baseRate.toFixed(2), step: 0.01, label: "Team 5v5 goals for per 60"})
+viewof ga = Inputs.range([1.5, 4.0], {value: +baseRate.toFixed(2), step: 0.01, label: "Team 5v5 goals against per 60"})
+viewof strength = Inputs.radio(
+  new Map([
+    ["5v5", "ev"],
+    ["On the power play (5v4)", "pp"],
+    ["Shorthanded (4v5)", "pk"],
+    ["4v4", "44"]
+  ]),
+  {value: "ev", label: "Trailing team's strength state"}
+)
+viewof penLeft = Inputs.range([5, 120], {value: 120, step: 5, label: "Penalty time left (sec)"})
+viewof display = Inputs.radio(
+  new Map([
+    ["Win % gained by pulling now vs. waiting a minute", "delta"],
+    ["Win % if the goalie is pulled now", "pull"],
+    ["Win % if the team waits a minute", "stay"]
+  ]),
+  {value: "delta", label: "Show"}
+)
+```
+
+```{ojs}
+penNote = strength === "ev"
+  ? md`*Penalty time left only applies to the special teams states.*`
+  : md`*The cards assume the penalty is in effect at that moment. In the table, the penalty starts with ${fmtClock(penLeft)} left on it at each row's time and then the game returns to 5v5.*`
+```
+
+```{ojs}
+summary = {
+  const cards = model.deficits.map((k, j) => {
+    const t = model.pullAt[j];
+    const text = t === null ? "never within regulation"
+      : t >= 1200 ? "at any point in the third"
+      : `with ${fmtClock(t)} or less left`;
+    return el("div", {class: "pull-card"},
+      el("div", {class: "pull-card-head"}, `Down ${k}`),
+      el("div", {}, `Pull ${text}`));
+  });
+  return el("div", {class: "pull-cards"}, cards);
+}
+```
+
+```{ojs}
+table = {
+  const pct = (x) => (100 * x).toFixed(1) + "%";
+  const pp = (x) => (x >= 0 ? "+" : "−") + Math.abs(100 * x).toFixed(Math.abs(x) < 0.001 ? 2 : 1);
+  const cap = 0.04;
+  const head = el("tr", {}, el("th", {}, "Time left"), model.deficits.map((k) => el("th", {}, `Down ${k}`)));
+  const body = model.rows.map((r) => el("tr", {},
+    el("th", {scope: "row"}, fmtClock(r.t0)),
+    r.cells.map((c) => {
+      const a = (Math.min(1, Math.abs(c.delta) / cap) * 0.75 + 0.08).toFixed(3);
+      const bg = c.delta > 0 ? `rgba(120, 194, 173, ${a})` : `rgba(243, 150, 154, ${a})`;
+      const val = display === "delta" ? pp(c.delta) : display === "pull" ? pct(c.pull) : pct(c.stay);
+      return el("td", {style: `background:${bg}`, title: `Pull now: ${pct(c.pull)} | Wait ${r.t0 >= 60 ? "a minute" : r.t0 + " sec"}: ${pct(c.stay)}`},
+        val, c.delta > 0 ? el("span", {class: "pull-tag"}, "pull") : null);
+    })));
+  const unit = display === "delta"
+    ? "Change in win probability (percentage points) from pulling now instead of waiting a minute."
+    : "Win probability.";
+  return el("div", {class: "pull-table-wrap"},
+    el("table", {class: "table table-sm pull-table"}, el("thead", {}, head), el("tbody", {}, body)),
+    el("div", {class: "pull-legend"},
+      `${unit} Green: pulling now is better. Red: wait. Hover over a cell to see both win probabilities. Overtime win chance for this team: ${pct(model.pOT)}.`));
+}
+```
+
+::: {.callout-note collapse="true"}
+## Scoring rates (measured from play-by-play)
+
+All rates are goals per 60 minutes for trailing teams in the third period over the 2023-24 through 2025-26 regular seasons. Goals for are the trailing team's goals and goals against are the opponent's goals. The team sliders scale every goals for rate by the team's 5v5 goals for divided by the league average, and every goals against rate the same way. The sample column shows how much data sits behind each row. Edit any number to see how the recommendations move.
+
+```{ojs}
+viewof rates = rateEditor(defaultRates)
+```
+:::
+
+# How It Works
+
+## The Basic Idea
+
+For the uninitiated, here is the setup. Over the last three seasons a league average team scored about 2.5 goals per 60 minutes at 5v5. Pull the goalie and the trailing team gets an extra attacker, which bumps its scoring rate up to about 7.7 goals per 60. The catch is the empty net. The opponent only has to get the puck down the ice and into a net nobody is guarding, and over those same three seasons teams with their goalie pulled at 6v5 gave up almost 25 goals per 60. In terms of goal differential that is a terrible deal. But goal differential is not what matters at the end of a game. If you are down one with a minute left and you give up an empty netter, you lose. If you keep the goalie in and nobody scores, you also lose. Allowing a goal costs you next to nothing when you were going to lose anyway, while scoring one changes the whole game.
+
+Early in the period that logic does not hold up as well. A one-goal deficit with twelve minutes left is very much salvageable, while a two-goal deficit is a much taller order, so giving up an empty netter really hurts. As the clock runs down there is less and less time to come back from either deficit, and the cost of that extra goal against shrinks. At some point the math tips over and the bump in scoring is worth more than the goals you give up. That tipping point is what the tool is looking for.
+
+## The Data
+
+I pulled play-by-play for every regular season game from 2023-24 through 2025-26 from the NHL's public API, which comes out to 3,936 games. Every event in the feed comes with a situation code that says how many skaters each team has on the ice and whether each goalie is in the net. That last bit is the important one for this exercise because it lets us measure empty net time directly rather than trying to infer it. I broke each game into segments between consecutive events and tagged each segment with the score and the strength state.
+
+One wrinkle is delayed penalties. When a penalty is coming, the team that drew it pulls its goalie for an extra attacker, but the penalized team cannot score because play stops the moment it gains control of the puck. Counting that time as a regular goalie pull would make the empty net look safer than it really is, so I dropped everything between a delayed penalty and the next whistle (about 66 minutes over the three seasons).
+
+From there I measured how often trailing teams in the third period scored and allowed goals in each situation. Here are the main ones.
+
+| Trailing team's situation | Minutes | Goals for per 60 | Goals against per 60 |
+|:--------------------------|--------:|-----------------:|---------------------:|
+| 5v5, goalie in            | 48,591  | 2.41             | 2.32                 |
+| 6v5, goalie pulled        | 3,198   | 7.75             | 24.82                |
+| 5v4 power play, goalie in | 5,134   | 6.54             | 0.85                 |
+| 6v4, goalie pulled        | 384     | 12.65            | 12.18                |
+| 4v5 shorthanded, goalie in| 4,283   | 0.95             | 6.05                 |
+| 4v4, goalie in            | 982     | 2.02             | 2.57                 |
+
+The 6v5 numbers are worth dwelling on for a second. Meghan Hall found that teams scored just shy of 6.5 goals per 60 at 6v5 from 2013-14 through 2019-20, and that figure has climbed to about 7.7 over the last three seasons. The empty net rate is the bigger story though. Teams gave up nearly 25 goals per 60 with the goalie pulled at 6v5, which was a lot higher than I expected when I first started poking at this. The 6v4 numbers line up nicely with what Hall found (nearly 12 for and just under 11 against per 60 in her data, compared to 12.7 and 12.2 in mine).
+
+## The Win Probability Model
+
+The second piece is a win probability model. I took every third-period segment from those games and looked at it from the point of view of both teams, which gave me a bit more than 600,000 segments to work with. Then I fit a logistic regression on whether that team went on to win the game (overtime and shootouts included). Score differential and time remaining enter the model together as one smooth surface (a tensor product spline, for those who care about such things), which lets neighboring scores borrow strength from each other. That matters for the bigger deficits where there is not a ton of data. Strength state gets its own terms that are allowed to differ depending on whether the team is trailing or leading, and the model accounts for home ice as well. Team quality comes in through each team's 5v5 goals for and against per 60 for that season, measured relative to the opponent. Each segment is weighted by how long it lasted so that a minute of game time counts the same whether it was packed with events or not.
+
+The model holds up well. When it gives a team somewhere between a 5% and 10% chance of winning, those teams won 7.3% of the time against a predicted 7.3%. The biggest miss is in tied games, where the model gives the home team a bit more of an edge than it actually had (road teams in those spots won about 48% of the time against a predicted 45%). The tool averages over home and road, so that mostly washes out. For a league average team down one, the model gives a 25.8% chance to win with the full period left and a 4.5% chance with one minute left. As a sanity check, Hall found that teams down one that pulled their goalie came back to tie or win around 15% of the time. The model gives a league average team down one a 6.8% chance to win with two minutes left, and since overtime is basically a coin flip that works out to roughly a 14% chance of forcing overtime. Close enough for me.
+
+## Deciding When to Pull
+
+These win probabilities reflect what NHL teams actually do. A team down one with four minutes left in the data usually still had its goalie in at that point and pulled it at some point later on, so the model's number for that situation already has a typical pull baked into it. That is exactly what we want as a baseline. The question the tool asks is whether a team would be better off breaking from that typical behavior and pulling right now.
+
+The cards above the table answer that question second by second. Pulling the goalie for one more second raises the chance of scoring a goal (by the gap between the 6v5 and 5v5 scoring rates) and raises the chance of allowing one by a lot more. Each of those is worth whatever the win probability model says a goal for or a goal against does to the team's chances. When the first is bigger than the second, you should pull. Working back from the end of the period, the cards report the last point where that holds.
+
+The table works in one-minute chunks. Each cell compares pulling now and leaving the net empty for the next minute (as long as the team is still trailing) against keeping the goalie in for that minute. Goals during that minute come from the measured scoring rates, and the team's chances once the minute is up come from the win probability model. The number in the cell is the difference between the two in percentage points of win probability.
+
+## Reading the Table
+
+Green means pull and red means wait. A +1.7 means pulling now is worth 1.7 percentage points of win probability compared to waiting a minute. You can hover over any cell to see the win probabilities themselves or flip the display toggle to show them in the table.
+
+It is worth keeping in mind what a red cell actually means. The comparison is against waiting a minute, so a red cell with five minutes left says "not yet" rather than "never." Since the table works in one-minute chunks and the cards work second by second, the two will not always agree right around the switch point. With the defaults the cards say a team down one should pull at 3:45, and the table turns green at the 4:00 row because most of that minute comes after the switch.
+
+The numbers for teams down three or four goals are tiny because those teams are almost certain to lose no matter what they do. With the defaults the cards say to pull with 17:37 left when down three and at any point in the third when down four, but the differences in the table never get much above a tenth of a percentage point.
+
+## Team Quality
+
+The two sliders let you change how good the team in question is, and they start at the league average of 2.52 goals per 60 at 5v5. Moving them does two things. Every scoring rate gets scaled by the team's 5v5 rate relative to league average, so a team that scores 20% more at 5v5 is assumed to score 20% more at 6v5 as well, and a team that allows 20% fewer goals at 5v5 is assumed to allow 20% fewer empty netters. The win probability model also shifts based on the team quality terms it learned from the data, with a separate small model handling overtime results. The opponent is treated as league average throughout. I am not totally sold on the empty net part (a puck that gets cleared out of the zone has a decent chance of going in no matter how good your defensemen are), but it seemed more reasonable than assuming no relationship at all.
+
+Better teams should pull earlier. A team scoring 3.1 goals per 60 and allowing 2.1 at 5v5 should pull at 6:19 when down one, while a team scoring 2.1 and allowing 3.0 should hang on until 2:38. The good team gets more out of the extra attacker and does a better job of keeping pucks out of the empty net.
+
+## Special Teams
+
+The strength toggle sets the situation the trailing team is in. On the power play, pulling the goalie makes it 6v4. When the trailing team is shorthanded, pulling only gets it back to five skaters a side (or a 5v4 if the teams are playing 4v4), and either way the net is still empty. The cards assume the penalty is in effect at that moment. The table starts a penalty at each row's time with however much time the penalty slider says is left on it, and once the penalty expires the game goes back to 5v5. A goal by the team on the power play ends the penalty early like it would for any minor, while coincidental minors at 4v4 run their full length.
+
+The power play is where the answer moves the most. With the defaults, a team down one on the power play should pull with 11:51 left. That is because 6v4 hockey is so lopsided in the trailing team's favor (12.7 goals for per 60 against 12.2 against, compared to 7.7 and 24.8 at 6v5). Teams barely ever do this though, with only 384 minutes of 6v4 time across three seasons, so I would take that one with a grain of salt.
+
+## Limitations
+
+There are some limitations I want to be upfront about. Pulling the goalie while shorthanded or at 4v4 almost never happens (22 and 52 minutes across all three seasons), which is not nearly enough to measure scoring rates. For those two situations I blended the observed numbers with the 6v5 rates, giving the 6v5 rates the weight of 120 minutes of play, so treat them as rough. The win probability model also does not know how much time is left on a penalty. It knows a team is on the power play but not whether the power play just started or is about to expire, so the special teams values are averages over all of that.
+
+The model also treats every second of a given situation the same. In reality, where the puck is matters a ton. Pulling the goalie right after winning an offensive zone faceoff is a much better bet than pulling with the puck in your own end, and that is a big part of how teams actually make this decision in real time. Folding in faceoff location would make this a lot more useful for an actual bench, but that is a project for another day. If you have questions or quibbles, feel free to reach out via any of the avenues outlined in the About tab of the site.
+
+```{ojs}
+//| output: false
+
+modelData = FileAttachment("goalie_pull_model.json").json()
+
+baseRate = modelData.league_5v5_gf60
+
+defaultRates = {
+  const r = modelData.rates;
+  const row = (s, label, pulledLabel) => ({
+    label, pulledLabel,
+    stayF: +r[s].gf60.toFixed(2), stayA: +r[s].ga60.toFixed(2),
+    pullF: +r[s + "_pulled"].gf60.toFixed(2), pullA: +r[s + "_pulled"].ga60.toFixed(2),
+    sample: `${Math.round(r[s].minutes).toLocaleString()} min in, ${Math.round(r[s + "_pulled"].minutes).toLocaleString()} min pulled (${r[s + "_pulled"].gf.toLocaleString()} GF, ${r[s + "_pulled"].ga.toLocaleString()} GA)`
+  });
+  return {
+    ev: row("ev", "5v5", "6v5"),
+    pp: row("pp", "5v4 (power play)", "6v4"),
+    pk: row("pk", "4v5 (shorthanded)", "5v5, empty net"),
+    "44": row("44", "4v4", "5v4, empty net")
+  };
+}
+
+function el(tag, attrs = {}, ...children) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "style") n.style.cssText = v;
+    else n.setAttribute(k, v);
+  }
+  for (const c of children.flat()) {
+    if (c === null || c === undefined || c === false) continue;
+    n.append(c instanceof Node ? c : String(c));
+  }
+  return n;
+}
+
+function rateEditor(defaults) {
+  const keys = ["stayF", "stayA", "pullF", "pullA"];
+  const clone = () => JSON.parse(JSON.stringify(defaults));
+  let value = clone();
+  const form = el("div");
+  const notify = () => form.dispatchEvent(new Event("input", {bubbles: true}));
+  const inputs = [];
+  const rows = ["ev", "pp", "pk", "44"].map((s) => [s, defaults[s]]).map(([s, row]) => {
+    const cells = keys.map((k) => {
+      const inp = el("input", {type: "number", min: "0", step: "0.1",
+                               class: "form-control form-control-sm", style: "width:5.5em"});
+      inp.value = row[k];
+      inp.oninput = () => {
+        const x = parseFloat(inp.value);
+        if (Number.isFinite(x) && x >= 0) {
+          value = {...value, [s]: {...value[s], [k]: x}};
+          notify();
+        }
+      };
+      inputs.push([s, k, inp]);
+      return el("td", {}, inp);
+    });
+    return el("tr", {},
+      el("th", {scope: "row"}, row.label), cells[0], cells[1],
+      el("td", {}, row.pulledLabel), cells[2], cells[3],
+      el("td", {class: "rate-sample"}, row.sample));
+  });
+  const headers = ["Trailing team at", "Goalie in: GF/60", "Goalie in: GA/60",
+                   "Goalie pulled plays at", "Pulled: GF/60", "Pulled: GA/60", "Sample"];
+  const reset = el("button", {type: "button", class: "btn btn-sm btn-outline-secondary"}, "Reset to defaults");
+  form.append(
+    el("div", {class: "table-responsive"},
+      el("table", {class: "table table-sm align-middle", style: "width:auto"},
+        el("thead", {}, el("tr", {}, headers.map((h) => el("th", {}, h)))),
+        el("tbody", {}, rows))),
+    reset);
+  reset.onclick = () => {
+    value = clone();
+    for (const [s, k, inp] of inputs) inp.value = value[s][k];
+    notify();
+  };
+  Object.defineProperty(form, "value", {get: () => value, set: (v) => { value = v; }});
+  return form;
+}
+
+fmtClock = (sec) => `${Math.floor(sec / 60)}:${String(Math.round(sec % 60)).padStart(2, "0")}`
+
+// ---- Win probability -------------------------------------------------------------
+// Logit grid from the play-by-play model for a league average team against a
+// league average opponent, plus terms that shift it for team quality.
+
+wpModel = {
+  const g = modelData.wp, q = g.quality;
+  const dGF = gf - baseRate, dGA = ga - baseRate;   // opponent is league average
+  const otP = 1 / (1 + Math.exp(-(g.ot.intercept + g.ot.dgf * dGF + g.ot.dga * dGA)));
+  const gridLogit = (s, d, rem) => {
+    const arr = g.logit[s][String(d)];
+    const x = Math.min(rem, 1200) / g.step;
+    const i = Math.min(arr.length - 2, Math.floor(x));
+    const f = x - i;
+    return arr[i] * (1 - f) + arr[i + 1] * f;
+  };
+  const W = (s, d, rem) => {
+    if (rem <= 0) return d > 0 ? 1 : d < 0 ? 0 : otP;
+    let lg;
+    if (d < g.d_min || d > g.d_max) {
+      // Beyond the fitted range, continue the trend from the last two scores.
+      const edge = d < g.d_min ? g.d_min : g.d_max, inner = d < g.d_min ? edge + 1 : edge - 1;
+      const a = gridLogit(s, edge, rem), b = gridLogit(s, inner, rem);
+      lg = a + Math.abs(d - edge) * (a - b);
+    } else {
+      lg = gridLogit(s, d, rem);
+    }
+    const rm = rem / 60;
+    lg += (q.dgf + q.dgf_rem_min * rm) * dGF + (q.dga + q.dga_rem_min * rm) * dGA;
+    return 1 / (1 + Math.exp(-lg));
+  };
+  return {W, otP};
+}
+
+// ---- Decision -------------------------------------------------------------------
+// Score differential d (trailing team minus opponent) runs from -D to +D.
+
+model = {
+  const D = 6, NW = 2 * D + 1;
+  const {W, otP} = wpModel;
+  const offMult = gf / baseRate, defMult = ga / baseRate;
+  const perSec = (s, pulled) => {
+    const r = rates[s];
+    return pulled
+      ? [r.pullF * offMult / 3600, r.pullA * defMult / 3600]
+      : [r.stayF * offMult / 3600, r.stayA * defMult / 3600];
+  };
+  const afterFor = (s) => (s === "pp" ? "ev" : s);      // a PP goal ends our power play
+  const afterAgainst = (s) => (s === "pk" ? "ev" : s);  // their PP goal ends it
+
+  // One second of play with the choice fixed: "pull" (goalie out while
+  // trailing) or "stay". cont / onFor / onAgainst are next-second values.
+  function step(s, policy, cont, onFor, onAgainst) {
+    const [sf, sa] = perSec(s, false);
+    const [pf, pa] = perSec(s, true);
+    const v = new Float64Array(NW);
+    for (let i = 0; i < NW; i++) {
+      const pulled = policy === "pull" && i < D;
+      const f = pulled ? pf : sf, a = pulled ? pa : sa;
+      v[i] = f * onFor[Math.min(NW - 1, i + 1)] + a * onAgainst[Math.max(0, i - 1)] + (1 - f - a) * cont[i];
+    }
+    return v;
+  }
+  const wpVec = (s, rem) => Float64Array.from({length: NW}, (_, i) => W(s, i - D, rem));
+
+  // Win probabilities with t0 seconds left when the choice for the next L
+  // seconds is fixed, after which the team's chances are read off the win
+  // probability model. A penalty of P seconds starts at t0 for special teams.
+  function windowValue(s, t0, P, policy, L) {
+    const tEnd = t0 - L;
+    const penEnd = t0 - P;              // the penalty is in effect while t > penEnd
+    let ev = wpVec("ev", tEnd);
+    let pen = s === "ev" ? null : wpVec(s, tEnd);
+    for (let t = tEnd + 1; t <= t0; t++) {
+      const nextEv = step("ev", policy, ev, ev, ev);
+      let nextPen = null;
+      if (pen && t > penEnd) {
+        const cont = t - 1 > penEnd ? pen : ev;
+        nextPen = step(s, policy, cont, s === "pp" ? ev : cont, s === "pk" ? ev : cont);
+      }
+      ev = nextEv;
+      pen = nextPen ?? pen;
+    }
+    return s === "ev" ? ev : pen;
+  }
+
+  const rowTimes = [];
+  for (let m = 20; m >= 1; m--) rowTimes.push(m * 60);
+  rowTimes.push(30);
+  const deficits = [1, 2, 3, 4];
+
+  const rows = rowTimes.map((t0) => {
+    const L = Math.min(60, t0);
+    const vp = windowValue(strength, t0, penLeft, "pull", L);
+    const vs = windowValue(strength, t0, penLeft, "stay", L);
+    return {
+      t0, L,
+      cells: deficits.map((k) => {
+        const i = D - k;
+        return {pull: vp[i], stay: vs[i], delta: vp[i] - vs[i]};
+      })
+    };
+  });
+
+  // Exact switch point: pulling for one second beats keeping the goalie in
+  // when the extra goals for are worth more than the extra goals against,
+  // judged by the win probability gaps between neighboring scores.
+  const [sf, sa] = perSec(strength, false);
+  const [pf, pa] = perSec(strength, true);
+  const gain = (k, t) => {
+    const here = W(strength, -k, t);
+    return (pf - sf) * (W(afterFor(strength), -k + 1, t) - here)
+         - (pa - sa) * (here - W(afterAgainst(strength), -k - 1, t));
+  };
+  const pullAt = deficits.map((k) => {
+    if (gain(k, 1) <= 0) return null;
+    let t = 1;
+    while (t < 1200 && gain(k, t + 1) > 0) t++;
+    return t;
+  });
+
+  return {rows, deficits, pullAt, pOT: otP};
+}
+```
+
+```{=html}
+<style>
+.pull-cards { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0.5rem 0 1rem; }
+.pull-card { border: 1px solid #dee2e6; border-radius: 0.4rem; padding: 0.5rem 0.9rem; min-width: 11rem; }
+.pull-card-head { font-weight: 700; }
+.pull-table-wrap { max-width: 42rem; }
+.pull-table th, .pull-table td { text-align: center; font-variant-numeric: tabular-nums; }
+.pull-table td { color: #212529; }
+.pull-tag { font-size: 0.7em; font-weight: 700; margin-left: 0.35em; text-transform: uppercase; letter-spacing: 0.03em; }
+.pull-legend { font-size: 0.85em; color: #6c757d; }
+</style>
+```
