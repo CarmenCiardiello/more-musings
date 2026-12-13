@@ -9,9 +9,17 @@ editor: visual
 library(tidyverse)
 library(reactable)
 
-rapm_data <- readRDS("2018_2024_ev_rapm_20240418.rds") %>% 
-  mutate(Player = str_replace_all(Player,  pattern = "\\.", replacement = " ")) %>% 
-     mutate(player = case_when(Player == "Drew O Connor" ~ "Drew O'Connor",
+# ev_rapm_data.rds is written weekly by update_ev_rapm.R (R Work/NHL/hockeyR/rapm_work)
+rapm_raw <- readRDS("ev_rapm_data.rds")
+through <- attr(rapm_raw, "through")
+through_label <- paste0(month.name[as.integer(format(through, "%m"))], " ",
+                        as.integer(format(through, "%d")), ", ", format(through, "%Y"))
+last_season <- max(rapm_raw$season)
+season_label <- function(s) paste0(s - 1, "-", substr(s, 3, 4))
+
+rapm_data <- rapm_raw %>%
+  mutate(Player = str_replace_all(Player,  pattern = "\\.", replacement = " ")) %>%
+     mutate(Player = case_when(Player == "Drew O Connor" ~ "Drew O'Connor",
                             Player == "Logan O Connor" ~ "Logan O'Connor",
                             Player == "Liam O Brien" ~ "Liam O'Brien",
                             Player == "Ryan O Reilly" ~ "Ryan O'Reilly",
@@ -26,8 +34,7 @@ rapm_data <- readRDS("2018_2024_ev_rapm_20240418.rds") %>%
                             Player == "Zach Aston Reese" ~ "Zach Aston-Reese",
                             .default = Player
                             )
-         ) %>% 
-  select(-player)
+         )
 
 ```
 
@@ -47,7 +54,7 @@ Along the same lines, we know players have some ability to drive goals above exp
 
 One final note is that this does not include individual player contributions explicitly. There is no information about a player's on-ice percentages here or their individual contributions (in terms of scoring, shot attempt, scoring chance, or microstat rates). The only information fed to the model is who is on the ice and contextual factors about the game and shift at hand (home/away, shift start location, is the game a back-to-back, score, etc.) Supplying these individual stats would give more insight into player roles and would most likely help the model distinguish who is driving the bus, as it were. It is reasonable to conclude that the model would be more successful in isolating and gauging player impact. I agree with this sentiment and admit it is the main limitation of the pure RAPM approach. In the future I would like to address this concern and see which players improve/worsen with the addition of more player-specific data. That is a project for another day.
 
-I will include tables for one-year, three-year, and five-year values and order them by my subjective view of their usefulness. The data included runs up through the games the last game of the 2023-24 regular season.
+I will include tables for one-year, three-year, and five-year values and order them by my subjective view of their usefulness. The data runs through games played on `r through_label` and is updated every week during the season. Seasons are labeled by the year they end, so `r last_season` is the `r season_label(last_season)` season.
 
 # Three-Year Table
 
@@ -71,13 +78,13 @@ three_year_rapm <- function(rapm_data, year){
     ungroup() %>% 
     mutate(years = paste(year - 2, year, sep = "-")) %>% 
     relocate(years) %>% 
-    mutate(across(ORAPM:RAPM, round, 4))
+    mutate(across(ORAPM:RAPM, ~ round(.x, 4)))
   
   return(df)
   
 }
 
-rapm_mix <- 2020:2024 %>% 
+rapm_mix <- 2020:last_season %>%
   map_df( ~three_year_rapm(rapm_data, .) ) %>% 
   arrange(desc(RAPM))
 
@@ -120,13 +127,13 @@ five_year_rapm <- function(rapm_data, year){
     ungroup() %>% 
     mutate(years = paste(year - 4, year, sep = "-")) %>% 
     relocate(years) %>% 
-    mutate(across(ORAPM:RAPM, round, 4))
+    mutate(across(ORAPM:RAPM, ~ round(.x, 4)))
   
   return(df)
   
 }
 
-rapm_mix <- 2022:2024 %>% 
+rapm_mix <- 2022:last_season %>%
   map_df( ~five_year_rapm(rapm_data, .) ) %>% 
   arrange(desc(RAPM))
 
@@ -155,7 +162,7 @@ rapm_mix %>%
 #| warning: false
 
 rapm_data %>% 
-  mutate(across(ORAPM:RAPM, round, 4)) %>%
+  mutate(across(ORAPM:RAPM, ~ round(.x, 4))) %>%
   reactable(
     searchable = TRUE,
     columns = list(
