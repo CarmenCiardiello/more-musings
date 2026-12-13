@@ -6,13 +6,13 @@ execute:
   echo: false
 ---
 
-# Overview
+# The Case for an Empty Net
 
-Pulling the goalie is one of the more fun questions in hockey analysis because it is about as close to a pure math problem as the sport gets. When a team is trailing late, a one-goal loss and a two-goal loss count exactly the same in the standings. A tie, on the other hand, gets you a point and a shot at another one in overtime. So a trailing team should be willing to give up a ton of goals against in exchange for a small bump in its own scoring rate, and the only real question is when that trade starts to pay off. The analytics community has been banging this drum for years (the [Hockey-Graphs piece from Meghan Hall](https://hockey-graphs.com/2020/05/18/the-state-of-goalie-pulling-in-the-nhl/) is a nice look at where things stood a few seasons back) and coaches have slowly crept their pull times earlier. I wanted a tool where you could plug in a team and a game situation and see the answer for yourself.
+Pulling the goalie is one of my favorite questions in hockey analysis because it is about as close to a pure math problem as the sport gets. When a team is trailing late, a one-goal loss and a two-goal loss count exactly the same in the standings. A tie, on the other hand, gets you a point and a crack at another one in overtime. So a trailing team should be willing to give up a ton of goals against in exchange for a small bump in its own scoring rate, and the only real question is when that trade starts to pay off. The analytics crowd has been banging this drum for years (the [Hockey-Graphs piece from Meghan Hall](https://hockey-graphs.com/2020/05/18/the-state-of-goalie-pulling-in-the-nhl/) is a nice look at where things stood a few seasons back), and coaches have slowly but surely crept their pull times earlier. I wanted a tool where you could plug in a team and a game situation and see the answer for yourself.
 
-Everything here is built off of NHL play-by-play data from the last three regular seasons. The tool is right below and an explainer on how it works follows it. If you just want the short version, a league average team down one should pull the goalie with about 3:45 left in the third and a team down two should pull with about 8:52 left.
+Everything here is built off of NHL play-by-play data from the last three regular seasons. The tool is right below, with an explainer on how it all works after that. If you just want the short version, a league average team down one should pull the goalie with about 3:45 left in the third, and a team down two should pull with about 8:52 left.
 
-# The Tool
+# Try It Out
 
 ```{ojs}
 viewof gf = Inputs.range([1.5, 4.0], {value: +baseRate.toFixed(2), step: 0.01, label: "Team 5v5 goals for per 60"})
@@ -84,30 +84,30 @@ table = {
 ```
 
 ::: {.callout-note collapse="true"}
-## Scoring rates (measured from play-by-play)
+## The scoring rates, if you want to tinker
 
-All rates are goals per 60 minutes for trailing teams in the third period over the 2023-24 through 2025-26 regular seasons. Goals for are the trailing team's goals and goals against are the opponent's goals. The team sliders scale every goals for rate by the team's 5v5 goals for divided by the league average, and every goals against rate the same way. The sample column shows how much data sits behind each row. Edit any number to see how the recommendations move.
+All rates are goals per 60 minutes for trailing teams in the third period over the 2023-24 through 2025-26 regular seasons. Goals for are the trailing team's goals and goals against are the opponent's goals. The team sliders scale every goals for rate by the team's 5v5 goals for divided by the league average, and every goals against rate the same way. The sample column shows how much data sits behind each row. Edit any number and watch the recommendations move.
 
 ```{ojs}
 viewof rates = rateEditor(defaultRates)
 ```
 :::
 
-# How It Works
+# What's Going On Under the Hood
 
-## The Basic Idea
+## Why Giving Up Goals Is Fine
 
-For the uninitiated, here is the setup. Over the last three seasons a league average team scored about 2.5 goals per 60 minutes at 5v5. Pull the goalie and the trailing team gets an extra attacker, which bumps its scoring rate up to about 7.7 goals per 60. The catch is the empty net. The opponent only has to get the puck down the ice and into a net nobody is guarding, and over those same three seasons teams with their goalie pulled at 6v5 gave up almost 25 goals per 60. In terms of goal differential that is a terrible deal. But goal differential is not what matters at the end of a game. If you are down one with a minute left and you give up an empty netter, you lose. If you keep the goalie in and nobody scores, you also lose. Allowing a goal costs you next to nothing when you were going to lose anyway, while scoring one changes the whole game.
+For the uninitiated, here is the setup. Over the last three seasons, a league average team scored about 2.5 goals per 60 minutes at 5v5. Pull the goalie and the trailing team gets an extra attacker, which bumps its scoring rate up to about 7.7 goals per 60. The catch, of course, is the empty net. The opponent only has to get the puck down the ice and into a net nobody is guarding, and over those same three seasons teams with their goalie pulled at 6v5 gave up almost 25 goals per 60. In terms of goal differential that is an awful deal. But goal differential is not what matters at the end of a game. If you are down one with a minute left and give up an empty netter, you lose. If you keep the goalie in and nobody scores, you also lose. Allowing a goal costs you next to nothing when you were going to lose anyway, while scoring one changes the whole complexion of the game.
 
-Early in the period that logic does not hold up as well. A one-goal deficit with twelve minutes left is very much salvageable, while a two-goal deficit is a much taller order, so giving up an empty netter really hurts. As the clock runs down there is less and less time to come back from either deficit, and the cost of that extra goal against shrinks. At some point the math tips over and the bump in scoring is worth more than the goals you give up. That tipping point is what the tool is looking for.
+Early in the period that logic does not hold up quite as well. A one-goal deficit with twelve minutes left is very much salvageable and a two-goal deficit is a much taller order, so coughing up an empty netter really hurts. As the clock winds down there is less and less time to come back from either deficit, and the cost of that extra goal against shrinks. At some point the math tips over and the bump in scoring is worth more than the goals you give up. Finding that tipping point is what the tool is all about.
 
-## The Data
+## Where the Numbers Come From
 
-I pulled play-by-play for every regular season game from 2023-24 through 2025-26 from the NHL's public API, which comes out to 3,936 games. Every event in the feed comes with a situation code that says how many skaters each team has on the ice and whether each goalie is in the net. That last bit is the important one for this exercise because it lets us measure empty net time directly rather than trying to infer it. I broke each game into segments between consecutive events and tagged each segment with the score and the strength state.
+I pulled play-by-play for every regular season game from 2023-24 through 2025-26 from the NHL's public API, which comes out to 3,936 games. Every event in the feed comes with a situation code that says how many skaters each team has on the ice and whether each goalie is in the net. That last bit is the important one for this exercise, because it lets us measure empty net time directly instead of trying to infer it. From there I broke each game into segments between consecutive events and tagged each segment with the score and the strength state.
 
-One wrinkle is delayed penalties. When a penalty is coming, the team that drew it pulls its goalie for an extra attacker, but the penalized team cannot score because play stops the moment it gains control of the puck. Counting that time as a regular goalie pull would make the empty net look safer than it really is, so I dropped everything between a delayed penalty and the next whistle (about 66 minutes over the three seasons).
+One wrinkle is delayed penalties. When a penalty is coming, the team that drew it pulls its goalie for an extra attacker, but the penalized team cannot score because play stops the moment it gains control of the puck. Counting that time as a regular goalie pull would make the empty net look safer than it really is, so I tossed out everything between a delayed penalty and the next whistle (about 66 minutes over the three seasons).
 
-From there I measured how often trailing teams in the third period scored and allowed goals in each situation. Here are the main ones.
+With all of that squared away, I measured how often trailing teams in the third period scored and allowed goals in each situation. Here are the main ones.
 
 | Trailing team's situation | Minutes | Goals for per 60 | Goals against per 60 |
 |:--------------------------|--------:|-----------------:|---------------------:|
@@ -118,13 +118,13 @@ From there I measured how often trailing teams in the third period scored and al
 | 4v5 shorthanded, goalie in| 4,283   | 0.95             | 6.05                 |
 | 4v4, goalie in            | 982     | 2.02             | 2.57                 |
 
-The 6v5 numbers are worth dwelling on for a second. Meghan Hall found that teams scored just shy of 6.5 goals per 60 at 6v5 from 2013-14 through 2019-20, and that figure has climbed to about 7.7 over the last three seasons. The empty net rate is the bigger story though. Teams gave up nearly 25 goals per 60 with the goalie pulled at 6v5, which was a lot higher than I expected when I first started poking at this. The 6v4 numbers line up nicely with what Hall found (nearly 12 for and just under 11 against per 60 in her data, compared to 12.7 and 12.2 in mine).
+The 6v5 numbers are worth dwelling on for a second. Meghan Hall found that teams scored just shy of 6.5 goals per 60 at 6v5 from 2013-14 through 2019-20, and that figure has climbed to about 7.7 over the last three seasons. The empty net rate is the bigger story though. Teams gave up nearly 25 goals per 60 with the goalie pulled at 6v5, which was a good deal higher than I expected when I first started poking around at this. The 6v4 numbers line up nicely with Hall's (nearly 12 for and just under 11 against per 60 in her data, compared to 12.7 and 12.2 in mine).
 
-## The Win Probability Model
+## Estimating the Odds of a Comeback
 
-The second piece is a win probability model. I took every third-period segment from those games and looked at it from the point of view of both teams, which gave me a bit more than 600,000 segments to work with. Then I fit a logistic regression on whether that team went on to win the game (overtime and shootouts included). Score differential and time remaining enter the model together as one smooth surface (a tensor product spline, for those who care about such things), which lets neighboring scores borrow strength from each other. That matters for the bigger deficits where there is not a ton of data. Strength state gets its own terms that are allowed to differ depending on whether the team is trailing or leading, and the model accounts for home ice as well. Team quality comes in through each team's 5v5 goals for and against per 60 for that season, measured relative to the opponent. Each segment is weighted by how long it lasted so that a minute of game time counts the same whether it was packed with events or not.
+The second piece is a win probability model. I took every third-period segment from those games and looked at it from the point of view of both teams, which left me with a bit more than 600,000 segments to work with. Then I fit a logistic regression on whether that team went on to win the game (overtime and shootouts included). Score differential and time remaining go into the model together as one smooth surface (a tensor product spline, for those who care about such things), which lets neighboring scores borrow strength from each other. That matters for the bigger deficits, where there is not a ton of data to go around. Strength state gets its own terms that are allowed to differ depending on whether the team is trailing or leading, and the model accounts for home ice as well. Team quality comes in through each team's 5v5 goals for and against per 60 for that season, measured relative to the opponent. Each segment is weighted by how long it lasted, so a minute of game time counts the same whether it was jam-packed with events or not.
 
-The chart below shows how well the predictions line up with what actually happened. I grouped every segment by the model's predicted chance of winning and then compared the average prediction in each group to how often those teams actually won. If the model were perfect, every point would sit on the dashed line. Points above the line are spots where teams won more often than the model expected, and points below it are spots where they won less often. Hover over a point for the details.
+The chart below shows how well the predictions line up with what actually happened. I grouped every segment by the model's predicted chance of winning and then compared the average prediction in each group to how often those teams actually won. If the model were perfect, every point would sit right on the dashed line. Points above the line are spots where teams won more often than the model expected, and points below it are where they won less often. Hover over a point for the details.
 
 ```{ojs}
 //| echo: false
@@ -169,7 +169,7 @@ calibrationPlot = {
 ```
 
 ::: {.callout-note collapse="true"}
-## Calibration numbers
+## The calibration numbers in table form
 
 Each row is one group of predictions. Game time is how many hours of third-period play (counted from both teams' points of view) fall in that group. Over all segments, the time-weighted Brier score is ${modelData.diagnostics.brier.toFixed(3)}. Lower is better, and always guessing 50% would score 0.250. These checks use the same games the model was fit on.
 
@@ -193,41 +193,41 @@ Inputs.table(modelData.diagnostics.calibration.map((d) => ({
 ```
 :::
 
-The model holds up well. When it gives a team somewhere between a 5% and 10% chance of winning, those teams won 7.3% of the time against a predicted 7.3%. The biggest miss is in tied games, where the model gives the home team a bit more of an edge than it actually had (road teams in those spots won about 48% of the time against a predicted 45%). The tool averages over home and road, so that mostly washes out. For a league average team down one, the model gives a 25.8% chance to win with the full period left and a 4.5% chance with one minute left. As a sanity check, Hall found that teams down one that pulled their goalie came back to tie or win around 15% of the time. The model gives a league average team down one a 6.8% chance to win with two minutes left, and since overtime is basically a coin flip that works out to roughly a 14% chance of forcing overtime. Close enough for me.
+All in all, the model holds up well. When it gives a team somewhere between a 5% and 10% chance of winning, those teams won 7.3% of the time against a predicted 7.3%. The biggest miss is in tied games, where the model gives the home team a bit more of an edge than it actually had (road teams in those spots won about 48% of the time against a predicted 45%). The tool averages over home and road, so that mostly washes out. For a league average team down one, the model gives a 25.8% chance to win with the full period left and a 4.5% chance with one minute left. As a sanity check, Hall found that teams down one that pulled their goalie came back to tie or win around 15% of the time. The model gives a league average team down one a 6.8% chance to win with two minutes left, and since overtime is more or less a coin flip, that works out to roughly a 14% chance of forcing overtime. Close enough for me.
 
-## Deciding When to Pull
+## So When Should You Pull?
 
-These win probabilities reflect what NHL teams actually do. A team down one with four minutes left in the data usually still had its goalie in at that point and pulled it at some point later on, so the model's number for that situation already has a typical pull baked into it. That is exactly what we want as a baseline. The question the tool asks is whether a team would be better off breaking from that typical behavior and pulling right now.
+One thing to keep in mind is that these win probabilities reflect what NHL teams actually do. A team down one with four minutes left in the data usually still had its goalie in at that point and pulled it sometime later, so the model's number for that situation already has a typical pull baked into it. That is exactly what we want as a baseline. The question the tool asks is whether a team would be better off breaking from that typical behavior and pulling right now.
 
-The cards above the table answer that question second by second. Pulling the goalie for one more second raises the chance of scoring a goal (by the gap between the 6v5 and 5v5 scoring rates) and raises the chance of allowing one by a lot more. Each of those is worth whatever the win probability model says a goal for or a goal against does to the team's chances. When the first is bigger than the second, you should pull. Working back from the end of the period, the cards report the last point where that holds.
+The cards above the table answer that question second by second. Leaving the net empty for one more second raises the chance of scoring a goal (by the gap between the 6v5 and 5v5 scoring rates) and raises the chance of allowing one by a lot more. Each of those is worth whatever the win probability model says a goal for or a goal against does to the team's chances. When the first outweighs the second, you should pull. Working back from the end of the period, the cards report the last point where that holds.
 
-The table works in one-minute chunks. Each cell compares pulling now and leaving the net empty for the next minute (as long as the team is still trailing) against keeping the goalie in for that minute. Goals during that minute come from the measured scoring rates, and the team's chances once the minute is up come from the win probability model. The number in the cell is the difference between the two in percentage points of win probability.
+The table works in one-minute chunks instead. Each cell compares pulling now and leaving the net empty for the next minute (as long as the team is still trailing) against keeping the goalie in for that minute. Goals during that minute come from the measured scoring rates, and the team's chances once the minute is up come from the win probability model. The number in the cell is the difference between the two, in percentage points of win probability.
 
-## Reading the Table
+## Green Means Go
 
-Green means pull and red means wait. A +1.7 means pulling now is worth 1.7 percentage points of win probability compared to waiting a minute. You can hover over any cell to see the win probabilities themselves or flip the display toggle to show them in the table.
+Green means pull and red means wait. A +1.7 means pulling now is worth 1.7 percentage points of win probability compared to waiting a minute. Hover over any cell to see the win probabilities themselves, or flip the display toggle to show them in the table.
 
-It is worth keeping in mind what a red cell actually means. The comparison is against waiting a minute, so a red cell with five minutes left says "not yet" rather than "never." Since the table works in one-minute chunks and the cards work second by second, the two will not always agree right around the switch point. With the defaults the cards say a team down one should pull at 3:45, and the table turns green at the 4:00 row because most of that minute comes after the switch.
+It is worth keeping in mind what a red cell actually means. The comparison is against waiting a minute, so a red cell with five minutes left says "not yet" rather than "never." And since the table works in one-minute chunks while the cards work second by second, the two will not always agree right around the switch point. With the defaults the cards say a team down one should pull at 3:45, and the table turns green at the 4:00 row because most of that minute comes after the switch.
 
-The numbers for teams down three or four goals are tiny because those teams are almost certain to lose no matter what they do. With the defaults the cards say to pull with 17:37 left when down three and at any point in the third when down four, but the differences in the table never get much above a tenth of a percentage point.
+The numbers for teams down three or four goals are tiny, because those teams are almost certain to lose no matter what they do. With the defaults the cards say to pull with 17:37 left when down three and at any point in the third when down four, but the differences in the table never get much above a tenth of a percentage point. Pull away, I suppose.
 
-## Team Quality
+## Good Teams Should Pull Earlier
 
-The two sliders let you change how good the team in question is, and they start at the league average of 2.52 goals per 60 at 5v5. Moving them does two things. Every scoring rate gets scaled by the team's 5v5 rate relative to league average, so a team that scores 20% more at 5v5 is assumed to score 20% more at 6v5 as well, and a team that allows 20% fewer goals at 5v5 is assumed to allow 20% fewer empty netters. The win probability model also shifts based on the team quality terms it learned from the data, with a separate small model handling overtime results. The opponent is treated as league average throughout. I am not totally sold on the empty net part (a puck that gets cleared out of the zone has a decent chance of going in no matter how good your defensemen are), but it seemed more reasonable than assuming no relationship at all.
+The two sliders let you change how good the team in question is, and they start at the league average of 2.52 goals per 60 at 5v5. Moving them does two things. First, every scoring rate gets scaled by the team's 5v5 rate relative to league average, so a team that scores 20% more at 5v5 is assumed to score 20% more at 6v5 as well, and a team that allows 20% fewer goals at 5v5 is assumed to allow 20% fewer empty netters. Second, the win probability model shifts based on the team quality terms it learned from the data, with a separate small model handling overtime results. The opponent is treated as league average throughout. I am not totally sold on the empty net part (a puck that gets cleared out of the zone has a decent chance of going in no matter how good your defensemen are), but it seemed more reasonable than assuming no relationship at all.
 
-Better teams should pull earlier. A team scoring 3.1 goals per 60 and allowing 2.1 at 5v5 should pull at 6:19 when down one, while a team scoring 2.1 and allowing 3.0 should hang on until 2:38. The good team gets more out of the extra attacker and does a better job of keeping pucks out of the empty net.
+As you would probably expect, better teams should pull earlier. A team scoring 3.1 goals per 60 and allowing 2.1 at 5v5 should pull at 6:19 when down one, while a team scoring 2.1 and allowing 3.0 should hang on until 2:38. The good team gets more out of the extra attacker and does a better job of keeping pucks out of the empty net.
 
-## Special Teams
+## What About Penalties?
 
 The strength toggle sets the situation the trailing team is in. On the power play, pulling the goalie makes it 6v4. When the trailing team is shorthanded, pulling only gets it back to five skaters a side (or a 5v4 if the teams are playing 4v4), and either way the net is still empty. The cards assume the penalty is in effect at that moment. The table starts a penalty at each row's time with however much time the penalty slider says is left on it, and once the penalty expires the game goes back to 5v5. A goal by the team on the power play ends the penalty early like it would for any minor, while coincidental minors at 4v4 run their full length.
 
-The power play is where the answer moves the most. With the defaults, a team down one on the power play should pull with 11:51 left. That is because 6v4 hockey is so lopsided in the trailing team's favor (12.7 goals for per 60 against 12.2 against, compared to 7.7 and 24.8 at 6v5). Teams barely ever do this though, with only 384 minutes of 6v4 time across three seasons, so I would take that one with a grain of salt.
+The power play is where the answer moves the most. With the defaults, a team down one on the power play should pull with 11:51 left. That is because 6v4 hockey is so lopsided in the trailing team's favor (12.7 goals for per 60 against 12.2 against, compared to 7.7 and 24.8 at 6v5). Teams almost never actually do this though, with only 384 minutes of 6v4 time across three seasons, so I would take that one with a grain of salt.
 
-## Limitations
+## Where This Falls Short
 
 There are some limitations I want to be upfront about. Pulling the goalie while shorthanded or at 4v4 almost never happens (22 and 52 minutes across all three seasons), which is not nearly enough to measure scoring rates. For those two situations I blended the observed numbers with the 6v5 rates, giving the 6v5 rates the weight of 120 minutes of play, so treat them as rough. The win probability model also does not know how much time is left on a penalty. It knows a team is on the power play but not whether the power play just started or is about to expire, so the special teams values are averages over all of that.
 
-The model also treats every second of a given situation the same. In reality, where the puck is matters a ton. Pulling the goalie right after winning an offensive zone faceoff is a much better bet than pulling with the puck in your own end, and that is a big part of how teams actually make this decision in real time. Folding in faceoff location would make this a lot more useful for an actual bench, but that is a project for another day. If you have questions or quibbles, feel free to reach out via any of the avenues outlined in the About tab of the site.
+The model also treats every second of a given situation the same. In reality, where the puck is matters a ton. Pulling the goalie right after winning an offensive zone faceoff is a much better bet than pulling with the puck in your own end, and that is a big part of how teams actually make this call in real time. Folding in faceoff location would make this a lot more useful for an actual bench, but that is a project for another day. If you have questions or quibbles, feel free to reach out via any of the avenues outlined in the About tab of the site.
 
 ```{ojs}
 //| output: false
